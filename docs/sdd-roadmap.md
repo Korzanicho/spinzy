@@ -23,13 +23,15 @@ Każda specyfikacja musi wskazać wykorzystane sekcje źródła. Prototyp UI z v
 
 ## Etap 000 — Konstytucja projektu (przed wszystkim)
 
-- Polecenie: `/speckit.constitution` (plik `.specify/memory/constitution.md` jest
-  jeszcze szablonem).
+- Polecenie: `/speckit.constitution`.
+- Status: ukończony — `.specify/memory/constitution.md` v1.0.0 (2026-12-12).
 - Zakres: zasady nienegocjowalne wynikające z dokumentacji: offline-first,
   gra bez konta, i18n jako dane (nowy język bez kodu), neutralna warstwa
   publiczna (brak wzmianek o alkoholu w UI/sklepie), brak reklam na karcie
-  i w trakcie timera, publikacja treści wyłącznie przez człowieka, prywatność
-  (imiona graczy lokalnie, RODO), dostępność, strategia testów.
+  i w trakcie timera, autonomia agenta AI (agent publikuje treści po
+  automatycznych bramkach, człowiek w ostateczności), jakość i czytelność
+  kodu (KISS, DRY), TDD, prywatność
+  (imiona graczy lokalnie, RODO), dostępność.
 - Zależności: brak. **Blokuje wszystkie etapy.**
 
 ## Mapa zależności
@@ -294,7 +296,7 @@ Katalog: `specs/015-admin-content-editor`
   (kompletność, dodanie języka), przypisanie paczek do planów i okien czasowych.
 - Zależności: 014, 003.
 - Równolegle z: 016, 017, 020, 021.
-- Wynik: redaktor publikuje paczkę bez programisty.
+- Wynik: agent AI lub redaktor publikuje paczkę bez programisty.
 - Źródła: §3 moduły 1–4, §7 prompt panelu.
 
 ### 016 — Import i eksport treści
@@ -314,11 +316,13 @@ Katalog: `specs/017-admin-mcp`
 - Zakres: narzędzia (lista kategorii, wyszukiwanie i duplikaty, tworzenie
   szkiców pojedynczo/hurtowo, walidacja, podgląd karty, brakujące tłumaczenia,
   zapis tłumaczenia, eksport paczki), zasoby (przewodnik stylu, tagi, schemat),
-  brak publikacji, limity zapytań, ochrona przed prompt injection z treści.
+  publikacja po automatycznych bramkach (walidacja, duplikaty, bezpieczeństwo)
+  z wersjonowaniem i wycofaniem, limity zapytań, ochrona przed prompt injection
+  z treści.
 - Zależności: 014 (i 012); miękka: 016 (wspólna logika walidacji/importu).
 - Równolegle z: 015, 016.
 - Blokery decyzyjne: #4 (agenci, lokalnie vs zdalnie z OAuth).
-- Wynik: agent AI tworzy szkice widoczne w panelu do przeglądu.
+- Wynik: agent AI tworzy, weryfikuje i publikuje treści bez udziału człowieka.
 - Źródła: §3.1 (Serwer MCP).
 
 ### 018 — Tłumaczenia maszynowe i weryfikacja
@@ -326,11 +330,12 @@ Katalog: `specs/018-machine-translation`
 
 - Zakres: jawne uruchamianie tłumaczenia (panel i MCP), szkic oznaczony
   dostawcą/modelem, kontrola tagów, timerów, długości i glosariusza,
-  zatwierdzanie przez człowieka, status weryfikacji języka.
+  automatyczna weryfikacja (agent-recenzent) z opcjonalnym przeglądem
+  człowieka, status weryfikacji języka.
 - Zależności: 015; miękka: 017 (narzędzie MCP).
 - Równolegle z: 016, 020, 021.
 - Blokery decyzyjne: #3 (dostawca i glosariusz marki).
-- Wynik: tłumacz uzupełnia język bez udziału programisty.
+- Wynik: agent AI (lub tłumacz) uzupełnia język bez udziału programisty.
 - Źródła: §3.1 (Treści AI i tłumaczenia).
 
 ### 019 — Walidacja fazy 2 i migracja treści startowej
@@ -340,7 +345,8 @@ Katalog: `specs/019-content-pipeline-validation`
   tłumaczenia, przegląd, publikacja), test end-to-end publikacja → aplikacja.
 - Zależności: 013, 015–018.
 - Bramka: paczka opublikowana z panelu pojawia się w aplikacji bez aktualizacji
-  sklepu; tłumacz uzupełnia język bez programisty.
+  sklepu; agent AI uzupełnia i publikuje język bez programisty i bez
+  akceptacji człowieka.
 - Źródła: §5 Faza 2 (Wyjście).
 
 ## Faza 3 — Konta, Premium i monetyzacja

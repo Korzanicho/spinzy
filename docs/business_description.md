@@ -89,29 +89,29 @@ Cel: zarządzanie treścią i biznesem bez wypuszczania nowej wersji aplikacji.
 
 ### 3.1. Import/eksport, MCP i tłumaczenia
 
-Treści powstają głównie z pomocą AI, więc panel ma trzy mechanizmy wejścia, a publikację zawsze zatwierdza człowiek.
+Treści powstają głównie z pomocą AI, więc panel ma trzy mechanizmy wejścia, a publikacja następuje po przejściu automatycznych bramek jakości – bez wymaganej akceptacji człowieka (zgodnie z zasadą VIII konstytucji: człowiek interweniuje w ostateczności, może wstrzymać lub wycofać treść).
 
 **Import i eksport z pliku**
 
 - Formaty: CSV i JSON (opcjonalnie XLSX). Wspólny schemat pól: stabilny identyfikator, kategoria, typ, język, tytuł, treść, tagi, flagi (18+, sponsorowane, trwałe, timer), parametry zadania trwałego (zakres rund, tekst zakończenia), status, źródło.
 - Import działa w trybie próbnym (dry-run): raport błędów i zmian przed zapisem (nieznane tagi, puste tłumaczenia, duplikaty, przekroczone długości).
-- Import aktualizuje po stabilnym identyfikatorze i zawsze tworzy szkice, nigdy nie publikuje.
+- Import aktualizuje po stabilnym identyfikatorze i tworzy szkice; publikacja następuje dopiero po przejściu automatycznych bramek jakości.
 - Eksport całości, jednej paczki lub samych brakujących tłumaczeń (do pracy poza panelem), z możliwością ponownego importu.
 
 **Serwer MCP panelu**
 
 - Panel udostępnia serwer MCP, aby agent AI mógł pracować na treściach bez ręcznego kopiowania plików.
 - Narzędzia (propozycja): lista kategorii, wyszukiwanie zadań i podobnych duplikatów, tworzenie szkiców pojedynczo i hurtowo, walidacja zadania, podgląd karty, lista brakujących tłumaczeń, zapis tłumaczenia jako szkicu, eksport paczki. Zasoby: przewodnik stylu, lista tagów, schemat treści.
-- Agent nie ma narzędzia publikacji: tworzy szkice i zgłasza je do przeglądu, publikuje wyłącznie człowiek.
+- Agent ma pełny cykl pracy: tworzy szkice, uruchamia automatyczne bramki jakości i publikuje treści, które je przeszły. Każda publikacja jest wersjonowana i możliwa do szybkiego wycofania.
 - Dostęp przez tokeny o ograniczonych uprawnieniach (rola „agent-redaktor”), limity zapytań, wpisy w logu audytowym oznaczone jako AI. Treści odczytywane przez agenta są danymi, nie poleceniami.
 
 **Treści AI i tłumaczenia**
 
-- Każde zadanie ma pole pochodzenia (człowiek, AI, import) i status przeglądu; do publikacji wymagana jest akceptacja redaktora.
+- Każde zadanie ma pole pochodzenia (człowiek, AI, import) i status przeglądu; do publikacji wymagane jest przejście automatycznych bramek (walidacja schematu i tagów, wykrywanie duplikatów, kontrola bezpieczeństwa i neutralnej warstwy publicznej). Akceptacja redaktora jest opcjonalna.
 - Tłumaczenie maszynowe uruchamia się jawnie (przycisk lub narzędzie MCP), nigdy automatycznie przy zapisie ani w aplikacji w trakcie gry.
 - Wynik zapisuje się jako szkic oznaczony „tłumaczenie maszynowe” (z nazwą dostawcy lub modelu), obok oryginału.
 - Automatyczna kontrola: te same tagi i ten sam czas timera co w źródle, limit długości, glosariusz marki.
-- Język uznaje się za zweryfikowany dopiero po zatwierdzeniu przez człowieka; pojawia się w aplikacji, gdy wymagany odsetek treści ma ten status.
+- Język uznaje się za zweryfikowany po przejściu automatycznej weryfikacji (kontrola tagów, długości i glosariusza oraz ocena jakości przez agenta-recenzenta); pojawia się w aplikacji, gdy wymagany odsetek treści ma ten status.
 - Tłumaczenie ma adaptować żart i idiomy, nie tylko słowa; wersja polska pozostaje wzorcem.
 
 ## 4. Plan biznesowy i monetyzacja
@@ -163,8 +163,8 @@ Gra imprezowa jest używana **w grupie, krótko i impulsywnie**. Reklama, która
 - **Alkohol i warstwa publiczna:** produkt jest alkoholowy w zamyśle, ale nazwa, opisy w sklepach, grafiki i marketing alkoholu nie wymieniają. Zasady sklepów wymagają, aby metadane i ocena wiekowa odpowiadały faktycznej zawartości, więc ocena 17+/18+ i odpowiedzi w kwestionariuszach muszą być rzetelne. Rozbieżność opisu z treścią grozi odrzuceniem lub zdjęciem aplikacji. Przed premierą w skali europejskiej: konsultacja prawna (przepisy o reklamie i promocji alkoholu różnią się między krajami).
 - **Kary alternatywne:** tryb, w którym zamiast picia pojawiają się zadania i punkty (kierowcy, osoby niepijące, szersza grupa odbiorców).
 - **Treści 18+ i odważne:** wyraźne oznaczenie, domyślnie wyłączone, włączane świadomie.
-- **Bezpieczeństwo uczestników:** zadania nie mogą zachęcać do niebezpiecznych czynów, upokarzania ani nacisku na picie; przegląd treści przez redaktora.
-- **Treści generowane przez AI:** ryzyko powtórzeń, niskiej jakości i treści nieodpowiednich; stąd obowiązkowa akceptacja człowieka, wykrywanie duplikatów i kontrola bezpieczeństwa przed publikacją.
+- **Bezpieczeństwo uczestników:** zadania nie mogą zachęcać do niebezpiecznych czynów, upokarzania ani nacisku na picie; automatyczna kontrola bezpieczeństwa przed publikacją (agent-recenzent), z możliwością wycofania treści przez człowieka.
+- **Treści generowane przez AI:** ryzyko powtórzeń, niskiej jakości i treści nieodpowiednich; stąd obowiązkowe automatyczne bramki przed publikacją: wykrywanie duplikatów, kontrola jakości i bezpieczeństwa, a także wersjonowanie i szybkie wycofanie.
 - **Prywatność i prawo UE:** imiona graczy to dane osobowe, domyślnie przechowywane lokalnie; RODO, zgody na reklamy, polityka prywatności, usuwanie danych, prawo konsumenckie dla subskrypcji. Sprawdzić też wymogi dostępności dla aplikacji konsumenckich w UE.
 - **Zasady sklepów i konkurencja:** Apple i Google mają własne wymogi dla zakupów, subskrypcji, reklam i danych; rynek jest zatłoczony, więc kluczem będzie jakość treści, tempo wydawania paczek i UX koła.
 
@@ -207,11 +207,11 @@ Poniżej proponowany podział na fazy. Każda ma cel, zakres i kryteria wyjścia
 - Synchronizacja treści do aplikacji z cache offline i wersjonowaniem.
 - Role (admin, redaktor, tłumacz, agent-redaktor), log audytowy.
 - Import/eksport CSV/JSON z walidacją i trybem próbnym (dry-run).
-- Serwer MCP z narzędziami do tworzenia szkiców, walidacji i tłumaczeń (bez publikacji).
-- Jawne tłumaczenia maszynowe z oznaczeniem, kontrolą tagów i weryfikacją człowieka.
+- Serwer MCP z narzędziami do tworzenia szkiców, walidacji, tłumaczeń i publikacji po automatycznych bramkach.
+- Jawne tłumaczenia maszynowe z oznaczeniem, kontrolą tagów i automatyczną weryfikacją.
 - Zestaw startowy (PL i EN) wprowadzony tym pipeline’em.
 
-**Wyjście:** nowa paczka opublikowana z panelu pojawia się w aplikacji bez aktualizacji sklepu; tłumacz może uzupełnić język bez udziału programisty.
+**Wyjście:** nowa paczka opublikowana z panelu pojawia się w aplikacji bez aktualizacji sklepu; agent AI (lub tłumacz) może uzupełnić język bez udziału programisty.
 
 ### Faza 3 – Konta, premium i monetyzacja (5–7 tyg.)
 
@@ -252,7 +252,7 @@ Poniższe ustalenia wynikają z rozmowy z właścicielem produktu i obowiązują
 | Rynki | Cała Europa od startu, językowo PL i EN | Zgody RODO, ceny w kilku walutach, prawo konsumenckie UE, język jako dane (dodawanie bez kodu) |
 | Płeć i odmiana | Treści neutralne rodzajowo na MVP | Brak tagów odmiany; wytyczne redakcyjne pisania zadań bez form rodzajowych |
 | Monetyzacja | Subskrypcja | Plany, okres próbny i stały dopływ nowych treści (patrz 4.2) |
-| Treści | Pisze administrator, głównie z pomocą AI | Import/eksport, serwer MCP, jawne i weryfikowane tłumaczenia (patrz 3.1) |
+| Treści | Tworzy i publikuje głównie agent AI; administrator interweniuje w ostateczności | Import/eksport, serwer MCP, jawne i weryfikowane tłumaczenia (patrz 3.1) |
 
 Pytania, które pozostają otwarte:
 

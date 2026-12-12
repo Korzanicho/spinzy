@@ -13,7 +13,7 @@ Sync Impact Report
 - Removed sections: none
 - Deliberate deviation from docs: roadmap Etap 000 and business_description.md §3.1/§4.5
   require human-only content publication; this constitution replaces that with Principle VIII
-  (agent publishes after automated gates). Docs remain to be aligned (follow-up).
+  (agent publishes after automated gates). Docs aligned on 2026-12-12.
 - Templates: not modified (they read the constitution at runtime).
 - Follow-up TODOs: none.
 -->
