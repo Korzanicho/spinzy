@@ -1,113 +1,141 @@
-# Implementation Plan: [FEATURE]
+# Implementation Plan: Fundament aplikacji mobilnej
 
-**Branch**: `[###-feature-name]` | **Date**: 2026-12-12 | **Spec**: [link]
+**Branch**: `001-app-foundation` | **Date**: 2026-12-12 | **Spec**: [spec.md](./spec.md)
 
-**Input**: Feature specification from `/specs/[###-feature-name]/spec.md`
-
-**Note**: This template is filled in by the `/speckit-plan` command; its definition describes the execution workflow.
+**Input**: Feature specification from `specs/001-app-foundation/spec.md`
 
 ## Summary
 
-[Extract from feature spec: primary requirement + technical approach from research]
+Uruchamialny szkielet aplikacji Spinzy na iOS i Android z jednego kodu: ekran Home
+(„Nowa gra” = „wkrótce”, wejście do ustawień) i Settings (język PL/EN, motyw ciemny/jasny),
+słowniki tłumaczeń jako dane odkrywane automatycznie, tokeny wizualne z prototypu
+skorygowane do WCAG AA, preferencje zapisywane lokalnie i odczytywane synchronicznie przed
+pierwszym renderem, pełne bramki CI (format, lint z wykrywaniem zahardkodowanych tekstów,
+typecheck, Jest, kompletność tłumaczeń, buildy + Maestro na obu platformach).
+Podejście techniczne: **Expo SDK 58 (React Native, TypeScript), Expo Router, i18next,
+MMKV, Jest + Maestro, GitHub Actions**, monorepo npm workspaces (`apps/mobile`) gotowe na
+współdzielony pakiet logiki (003). Szczegóły i alternatywy: [research.md](./research.md).
 
 ## Technical Context
 
-<!--
-  ACTION REQUIRED: Replace the content in this section with the technical details
-  for the project. The structure here is presented in advisory capacity to guide
-  the iteration process.
--->
+**Language/Version**: TypeScript 5.x (`strict`), Node LTS (24 w `.nvmrc`, `engines >=22.13`)
 
-**Language/Version**: [e.g., Python 3.11, Swift 5.9, Rust 1.75 or NEEDS CLARIFICATION]
+**Primary Dependencies**: Expo SDK 58 (React Native 0.88, React 19.3, New Architecture),
+`expo-router`, `expo-localization`, `expo-font` + `@expo-google-fonts/nunito`,
+`expo-splash-screen`, `expo-system-ui`, `react-native-safe-area-context`,
+`react-native-mmkv`, `i18next` + `react-i18next` — uzasadnienie każdej w research R1–R8
 
-**Primary Dependencies**: [e.g., FastAPI, UIKit, LLVM or NEEDS CLARIFICATION]
+**Storage**: MMKV (lokalnie na urządzeniu; web → `localStorage`), klucz `spinzy.preferences`
 
-**Storage**: [if applicable, e.g., PostgreSQL, CoreData, files or N/A]
+**Testing**: Jest (`jest-expo`) + `@testing-library/react-native` + `expo-router/testing-library`
+(unit, kontrakty, integracja przepływu); Maestro (E2E natywne); ESLint fixture gates
 
-**Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
+**Target Platform**: iOS 16.4+, Android 7.0+ (API 24); web (tylko weryfikacja agentowa)
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Project Type**: mobile-app (cross-platform, bez backendu na tym etapie)
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Performance Goals**: zimny start do Home < 3 s na urządzeniu średniej klasy (SC-001);
+zmiana języka/motywu < 0,5 s (SC-003); CI < 20 min na job (SC-007)
 
-**Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
+**Constraints**: offline, 0 żądań sieciowych (FR-029), brak konta, orientacja pionowa,
+WCAG AA w obu motywach, cele dotyku ≥ 48, brak sekretów w repo
 
-**Constraints**: [domain-specific, e.g., <200ms p95, <100MB memory, offline-capable or NEEDS CLARIFICATION]
-
-**Scale/Scope**: [domain-specific, e.g., 10k users, 1M LOC, 50 screens or NEEDS CLARIFICATION]
+**Scale/Scope**: 2 ekrany, 2 języki, 2 motywy, ~15 kluczy tłumaczeń; fundament pod etapy 004–010
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| Zasada | Jak plan ją spełnia | Status |
+|--------|---------------------|--------|
+| I. Czytelność | Struktura feature-first (`src/i18n`, `src/preferences`, `src/theme`, `src/ui`, trasy w `app/`); nazwy domenowe (`AppPreferences`, `LocaleDictionary`, `resolveDeviceLanguage`, `minimumTouchTarget`); stałe nazwane (`FALLBACK_LANGUAGE_CODE`, `DEFAULT_PREFERENCES`); Prettier + ESLint bez lokalnych wyłączeń. | ✅ |
+| II. Prostota / DRY / YAGNI | Brak biblioteki stylów i state managera (context + hook); tokeny i słowniki — jedno źródło; `packages/` dopiero w 003; każda zależność uzasadniona w research (R1–R12) z odrzuconymi prostszymi alternatywami. | ✅ |
+| III. Test-First | TDD dla: wyboru języka, walidacji preferencji, rejestru słowników, kontrastu tokenów; test integracyjny przepływu (renderRouter) + Maestro dla kryteriów akceptacji; fixture'y bramek dowodzą, że bramki łapią błędy. | ✅ |
+| IV. Offline-first / bez konta | Brak kodu sieciowego, lint blokuje API sieci, font i bundle osadzone, E2E w trybie samolotowym. | ✅ |
+| V. Język jako dane | Słowniki JSON odkrywane automatycznie; lista języków z danych; fallback `en`; bramka hardcoded text i kompletności kluczy; test „trzeci język = tylko plik”. | ✅ |
+| VI. Neutralna warstwa publiczna | Nazwa „Spinzy”, brak treści/odniesień do alkoholu w UI i metadanych; brak reklam na tym etapie. | ✅ |
+| VII. Prywatność i dostępność | Dane tylko lokalne + `clearAllUserData`; brak telemetrii; cele 48, AA (tokeny jasne skorygowane — research R7), skalowanie czcionek, reduce motion, role/stany a11y, wybór nie tylko kolorem. | ✅ |
+| VIII. Autonomia agenta | Nieinteraktywne skrypty npm, CI bez kont/sekretów, web + Chrome DevTools MCP i Maestro do samodzielnej weryfikacji; jedyny krok człowieka: `xcode-select` (uprawnienia admin) — zgodny z wyjątkiem zasady. | ✅ |
+| Ograniczenia: prototyp tylko jako referencja | Tokeny przeniesione jako wartości; kod `design/` nie jest kopiowany. | ✅ |
+| Bramki jakości | Wszystkie bramki z konstytucji w jobie `quality`; weryfikacja kryteriów na działającej aplikacji w quickstart. | ✅ |
+
+**Wynik bramki (przed Phase 0)**: PASS — brak naruszeń.
+
+**Re-check po Phase 1**: PASS — data model, kontrakty i quickstart nie wprowadziły nowych
+warstw ani zależności poza uzasadnionymi w research; jedyne odstępstwo od „najprostszego”
+(workspace z jedną aplikacją) wpisane w Complexity Tracking.
 
 ## Project Structure
 
 ### Documentation (this feature)
 
 ```text
-specs/[###-feature]/
-├── plan.md              # This file (/speckit-plan command output)
-├── research.md          # Phase 0 output (/speckit-plan command)
-├── data-model.md        # Phase 1 output (/speckit-plan command)
-├── quickstart.md        # Phase 1 output (/speckit-plan command)
-├── contracts/           # Phase 1 output (/speckit-plan command)
-└── tasks.md             # Phase 2 output (/speckit-tasks command - NOT created by /speckit-plan)
+specs/001-app-foundation/
+├── plan.md              # This file
+├── research.md          # Phase 0
+├── data-model.md        # Phase 1
+├── quickstart.md        # Phase 1
+├── contracts/           # Phase 1
+│   ├── developer-commands.md
+│   ├── locale-dictionary.schema.json
+│   ├── preferences-storage.md
+│   └── ui-screens.md
+├── checklists/
+└── tasks.md             # Phase 2 (/speckit-tasks)
 ```
 
 ### Source Code (repository root)
-<!--
-  ACTION REQUIRED: Replace the placeholder tree below with the concrete layout
-  for this feature. Delete unused options and expand the chosen structure with
-  real paths (e.g., apps/admin, packages/something). The delivered plan must
-  not include Option labels.
--->
 
 ```text
-# [REMOVE IF UNUSED] Option 1: Single project (DEFAULT)
-src/
-├── models/
-├── services/
-├── cli/
-└── lib/
+package.json                 # npm workspaces + skrypty z contracts/developer-commands.md
+package-lock.json
+.nvmrc
+tsconfig.base.json
+eslint.config.mjs            # w tym i18next/no-literal-string, zakaz API sieci
+.prettierrc
+.github/workflows/ci.yml     # joby: quality, android, ios
 
-tests/
-├── contract/
-├── integration/
-└── unit/
-
-# [REMOVE IF UNUSED] Option 2: Web application (when "frontend" + "backend" detected)
-backend/
+apps/mobile/
+├── app.config.ts            # nazwa, identyfikatory, orientacja, pluginy (font, splash)
+├── package.json
+├── tsconfig.json
+├── jest.config.js
+├── app/                     # Expo Router — trasy
+│   ├── _layout.tsx          # providery + stos (reduce motion)
+│   ├── index.tsx            # Home
+│   └── settings.tsx         # Settings
 ├── src/
-│   ├── models/
-│   ├── services/
-│   └── api/
-└── tests/
-
-frontend/
-├── src/
-│   ├── components/
-│   ├── pages/
-│   └── services/
-└── tests/
-
-# [REMOVE IF UNUSED] Option 3: Mobile + API (when "iOS/Android" detected)
-api/
-└── [same as backend above]
-
-ios/ or android/
-└── [platform-specific structure: feature modules, UI flows, platform tests]
+│   ├── i18n/
+│   │   ├── locales/         # en.json (fallback, źródło typu kluczy), pl.json
+│   │   ├── supportedLanguages.ts      # rejestr z require.context
+│   │   ├── resolveDeviceLanguage.ts
+│   │   └── i18nSetup.ts
+│   ├── preferences/
+│   │   ├── appPreferences.ts          # typ, DEFAULT_PREFERENCES, walidacja
+│   │   ├── preferencesStorage.ts      # MMKV: read/write/clearAllUserData
+│   │   └── PreferencesProvider.tsx    # usePreferences()
+│   ├── theme/
+│   │   ├── tokens.ts
+│   │   ├── colorContrast.ts           # WCAG ratio (używane w teście tokenów)
+│   │   └── ThemeProvider.tsx          # useTheme()
+│   ├── accessibility/
+│   │   └── useReducedMotion.ts
+│   └── ui/                  # PrimaryButton, SegmentedChoice, ScreenContainer
+├── __tests__/               # lustrzane do src/ i app/ + flows/ (renderRouter)
+│   └── quality-gates/       # fixture'y: hardcoded text → lint musi upaść
+├── .maestro/                # launch-offline, switch-language, switch-theme
+└── assets/                  # ikona, splash (placeholder z design/public)
 ```
 
-**Structure Decision**: [Document the selected structure and reference the real
-directories captured above]
+`ios/` i `android/` są generowane (`expo prebuild`) i w `.gitignore`.
+
+**Structure Decision**: Monorepo npm workspaces z jedną aplikacją `apps/mobile`
+(feature-first w `src/`, trasy w `app/`). `packages/` (np. silnik szablonów 003) i
+`apps/admin` (014) dołączą bez przenoszenia istniejącego kodu (FR-027).
 
 ## Complexity Tracking
 
-> **Fill ONLY if Constitution Check has violations that must be justified**
-
 | Violation | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| [e.g., 4th project] | [current need] | [why 3 projects insufficient] |
-| [e.g., Repository pattern] | [specific problem] | [why direct DB access insufficient] |
+| npm workspaces z jedną aplikacją (`apps/mobile`) zamiast aplikacji w root | FR-027 i roadmapa: pakiet logiki (003) i panel (014) współdzielą kod; przeniesienie aplikacji później zmienia ścieżki CI, Maestro, prebuild | Aplikacja w root — tańsza dziś, ale wymusza restrukturyzację repo w 003/014 |
+| Dwa poziomy testów przepływu (Jest renderRouter + Maestro) | Konstytucja III wymaga E2E dla kryteriów akceptacji na platformach; Jest daje szybką informację w każdym PR | Tylko Maestro — wolny feedback i brak testu przepływu w jobie `quality`; tylko Jest — nie dowodzi działania natywnego |
