@@ -23,7 +23,8 @@ współdzielony pakiet logiki (003). Szczegóły i alternatywy: [research.md](./
 **Primary Dependencies**: Expo SDK 58 (React Native 0.88, React 19.3, New Architecture),
 `expo-router`, `expo-localization`, `expo-font` + `@expo-google-fonts/nunito`,
 `expo-splash-screen`, `expo-system-ui`, `react-native-safe-area-context`,
-`react-native-mmkv`, `i18next` + `react-i18next` — uzasadnienie każdej w research R1–R8
+`react-native-mmkv`, `i18next` + `react-i18next`; dev: ESLint (+ `eslint-plugin-i18next`),
+Prettier, `jscpd` — uzasadnienie każdej w research R1–R10
 
 **Storage**: MMKV (lokalnie na urządzeniu; web → `localStorage`), klucz `spinzy.preferences`
 
@@ -35,12 +36,13 @@ współdzielony pakiet logiki (003). Szczegóły i alternatywy: [research.md](./
 **Project Type**: mobile-app (cross-platform, bez backendu na tym etapie)
 
 **Performance Goals**: zimny start do Home < 3 s na urządzeniu średniej klasy (SC-001);
-zmiana języka/motywu < 0,5 s (SC-003); CI < 20 min na job (SC-007)
+zmiana języka/motywu < 0,5 s (SC-003); pełne CI < 20 min (joby równoległe, każdy
+`timeout-minutes: 20`; SC-007)
 
 **Constraints**: offline, 0 żądań sieciowych (FR-029), brak konta, orientacja pionowa,
 WCAG AA w obu motywach, cele dotyku ≥ 48, brak sekretów w repo
 
-**Scale/Scope**: 2 ekrany, 2 języki, 2 motywy, ~15 kluczy tłumaczeń; fundament pod etapy 004–010
+**Scale/Scope**: 2 ekrany, 2 języki, 2 motywy, ~10 kluczy tłumaczeń; fundament pod etapy 004–010
 
 ## Constitution Check
 
@@ -57,7 +59,7 @@ WCAG AA w obu motywach, cele dotyku ≥ 48, brak sekretów w repo
 | VII. Prywatność i dostępność | Dane tylko lokalne + `clearAllUserData`; brak telemetrii; cele 48, AA (tokeny jasne skorygowane — research R7), skalowanie czcionek, reduce motion, role/stany a11y, wybór nie tylko kolorem. | ✅ |
 | VIII. Autonomia agenta | Nieinteraktywne skrypty npm, CI bez kont/sekretów, web + Chrome DevTools MCP i Maestro do samodzielnej weryfikacji; jedyny krok człowieka: `xcode-select` (uprawnienia admin) — zgodny z wyjątkiem zasady. | ✅ |
 | Ograniczenia: prototyp tylko jako referencja | Tokeny przeniesione jako wartości; kod `design/` nie jest kopiowany. | ✅ |
-| Bramki jakości | Wszystkie bramki z konstytucji w jobie `quality`; weryfikacja kryteriów na działającej aplikacji w quickstart. | ✅ |
+| Bramki jakości | Job `quality`: format, lint (w tym hardcoded text), `jscpd` (duplikacja), typecheck, testy, kompletność tłumaczeń; „brak komentarzy *co*” — agent code review przeciw konstytucji (T070); weryfikacja kryteriów na działającej aplikacji w quickstart. | ✅ |
 
 **Wynik bramki (przed Phase 0)**: PASS — brak naruszeń.
 
@@ -77,7 +79,7 @@ specs/001-app-foundation/
 ├── quickstart.md        # Phase 1
 ├── contracts/           # Phase 1
 │   ├── developer-commands.md
-│   ├── locale-dictionary.schema.json
+│   ├── locale-dictionary.schema.json   # przenoszony do apps/mobile/src/i18n/ w T019 (jedno źródło)
 │   ├── preferences-storage.md
 │   └── ui-screens.md
 ├── checklists/
@@ -88,6 +90,9 @@ specs/001-app-foundation/
 
 ```text
 package.json                 # npm workspaces + skrypty z contracts/developer-commands.md
+README.md                    # polecenia, wymagania, ścieżka weryfikacji agentowej
+.jscpd.json                  # bramka duplikacji (zasada II)
+scripts/                     # build-android-release.sh, build-ios-simulator.sh
 package-lock.json
 .nvmrc
 tsconfig.base.json
@@ -99,7 +104,9 @@ apps/mobile/
 ├── app.config.ts            # nazwa, identyfikatory, orientacja, pluginy (font, splash)
 ├── package.json
 ├── tsconfig.json
+├── babel.config.js
 ├── jest.config.js
+├── jest.setup.ts            # mocki MMKV, expo-localization
 ├── app/                     # Expo Router — trasy
 │   ├── _layout.tsx          # providery + stos (reduce motion)
 │   ├── index.tsx            # Home
@@ -107,6 +114,8 @@ apps/mobile/
 ├── src/
 │   ├── i18n/
 │   │   ├── locales/         # en.json (fallback, źródło typu kluczy), pl.json
+│   │   ├── localeDictionary.schema.json  # jedyne źródło schematu słownika
+│   │   ├── i18next.d.ts               # typy kluczy z en.json
 │   │   ├── supportedLanguages.ts      # rejestr z require.context
 │   │   ├── resolveDeviceLanguage.ts
 │   │   └── i18nSetup.ts
@@ -121,13 +130,14 @@ apps/mobile/
 │   ├── accessibility/
 │   │   └── useReducedMotion.ts
 │   └── ui/                  # PrimaryButton, SegmentedChoice, ScreenContainer
-├── __tests__/               # lustrzane do src/ i app/ + flows/ (renderRouter)
+├── __tests__/               # lustrzane do src/ i app/ + flows/ (renderRouter) + support/
 │   └── quality-gates/       # fixture'y: hardcoded text → lint musi upaść
 ├── .maestro/                # launch-offline, switch-language, switch-theme
-└── assets/                  # ikona, splash (placeholder z design/public)
+├── assets/                  # ikona, splash (placeholder z design/public)
+└── build/                   # artefakty .apk/.app (gitignored)
 ```
 
-`ios/` i `android/` są generowane (`expo prebuild`) i w `.gitignore`.
+`ios/`, `android/` i `build/` są generowane i w `.gitignore`.
 
 **Structure Decision**: Monorepo npm workspaces z jedną aplikacją `apps/mobile`
 (feature-first w `src/`, trasy w `app/`). `packages/` (np. silnik szablonów 003) i

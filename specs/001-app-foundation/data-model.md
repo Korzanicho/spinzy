@@ -49,7 +49,7 @@ Plik `apps/mobile/src/i18n/locales/<languageCode>.json`, schemat:
 
 | Pole | Typ | Reguły |
 |------|-----|--------|
-| `languageCode` (z nazwy pliku) | `string` BCP 47 (2–3 litery, opcjonalnie region) | Unikalny; zgodny z nazwą pliku. |
+| `languageCode` (z nazwy pliku) | `string` BCP 47 (2–3 litery, opcjonalnie region), wzorzec `^[a-z]{2,3}(-[A-Z]{2})?$` | Unikalny; zgodny z nazwą pliku. Nieprawidłowy lub zduplikowany kod → błąd budowy rejestru (`buildLanguageRegistry`). |
 | `nativeName` | `string` | Niepusty; nazwa języka we własnym języku (FR-012). |
 | `messages` | zagnieżdżony obiekt `klucz → string` | Klucze w `camelCase`, grupowane per ekran/obszar (`home.*`, `settings.*`, `common.*`). |
 
@@ -68,7 +68,8 @@ wyboru w Ustawieniach (FR-008, SC-005).
 **Klucze wymagane w etapie 001** (minimalny zestaw; nazwy ostateczne w implementacji):
 `app.name`, `home.newGame`, `home.newGameComingSoon`, `home.openSettings`,
 `settings.title`, `settings.back`, `settings.language`, `settings.theme`,
-`settings.themeDark`, `settings.themeLight`, `common.selected`.
+`settings.themeDark`, `settings.themeLight` (stan zaznaczenia przekazywany przez
+`accessibilityState.selected` i ikonę, bez osobnego klucza).
 
 ## 3. ThemeTokens — tokeny wizualne
 
@@ -76,7 +77,7 @@ Moduł `apps/mobile/src/theme/tokens.ts` — jedno źródło (FR-014).
 
 | Grupa | Zawartość | Reguły |
 |-------|-----------|--------|
-| `colors[themeName]` | `background`, `surface`, `surfaceRaised`, `textPrimary`, `textMuted`, `accentPink`, `accentBlue`, `accentLime`, `onAccent` (`ink`), `controlBorder`, `divider`, `focusRing` | Identyczny zestaw nazw w obu motywach (typ wymusza). Pary tekst/tło ≥ 4.5:1, kontury kontrolek/ikony ≥ 3:1 (test). |
+| `colors[themeName]` | `background`, `surface`, `surfaceRaised`, `textPrimary`, `textMuted`, `accentPink`, `accentBlue`, `accentLime`, `onAccent` (tekst na wypełnieniu `accentPink`/`accentBlue`: ciemny `ink` #171423, jasny `#ffffff`), `onAccentLime` (tekst na `accentLime`: `ink` w obu motywach), `controlBorder`, `divider`, `focusRing` | Identyczny zestaw nazw w obu motywach (typ wymusza). Pary tekst/tło ≥ 4.5:1 (w tym `onAccent`/`onAccentLime` na swoich wypełnieniach), kontury kontrolek/ikony ≥ 3:1 względem `background`/`surface`/`surfaceRaised` (test). |
 | `typography` | `fontFamily` (Nunito: regular/bold/black), skala `display`, `title`, `body`, `label` (rozmiar, wysokość linii, grubość) | Rozmiary bazowe; skalowanie systemowe włączone (FR-020). |
 | `radii` | `control` (14), `card` (16), `sheet` (24), `pill` (999) | Z prototypu. |
 | `spacing` | skala 4-punktowa (`xs`…`xl`) | — |

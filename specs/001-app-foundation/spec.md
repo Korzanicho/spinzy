@@ -37,7 +37,7 @@ i powrotem.
 **Acceptance Scenarios**:
 
 1. **Given** świeżo zainstalowana aplikacja i brak połączenia z internetem, **When** użytkownik
-   ją uruchamia, **Then** w ciągu kilku sekund widzi ekran startowy bez komunikatów o błędach
+   ją uruchamia, **Then** w czasie określonym w SC-001 (< 3 s) widzi ekran startowy bez komunikatów o błędach
    i bez prośby o logowanie.
 2. **Given** ekran startowy, **When** użytkownik wybiera wejście do ustawień, **Then** widzi
    ekran ustawień, a przycisk/gest powrotu przenosi go z powrotem na ekran startowy.
@@ -300,8 +300,8 @@ przejść przez ekran startowy i ustawienia, zmienić język i motyw.
   słownikowych (0 zmian w logice aplikacji), co jest potwierdzone testem.
 - **SC-006**: Automatyczna kontrola jakości wykrywa w 100% przypadków celowo wprowadzone:
   niezdany test, zahardkodowany tekst UI i brakujący klucz tłumaczenia.
-- **SC-007**: Pełna automatyczna kontrola jakości dla zmiany kończy się w czasie
-  poniżej 20 minut.
+- **SC-007**: Pełna automatyczna kontrola jakości dla zmiany (wszystkie bramki, czas
+  zegarowy od startu do wyniku) kończy się w czasie poniżej 20 minut.
 - **SC-008**: Agent AI, startując ze świeżej kopii repozytorium i dokumentacji, uruchamia
   aplikację i przechodzi przepływ start → ustawienia → zmiana języka i motywu bez udziału
   człowieka.

@@ -30,6 +30,7 @@ Kontrola negatywna (SC-006) — każdy krok osobno, potem `git checkout -- .`:
 | Dodaj `<Text>Hello</Text>` w `apps/mobile/app/index.tsx` | `npm run lint` | `i18next/no-literal-string` z plikiem i linią |
 | Usuń dowolny klucz z `apps/mobile/src/i18n/locales/pl.json` | `npm test` | `missing key "<key>" in "pl"` |
 | Zmień oczekiwanie w dowolnym teście | `npm test` | nazwa niezdanego testu |
+| Skopiuj `apps/mobile/src/ui/PrimaryButton.tsx` jako `PrimaryButtonCopy.tsx` | `npm run lint:duplication` | `jscpd` wskazuje zduplikowany fragment i oba pliki |
 
 ## 2. Trzeci język bez zmian w logice (SC-005, US2 AS5)
 

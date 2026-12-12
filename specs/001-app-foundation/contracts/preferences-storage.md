@@ -16,7 +16,7 @@ Klucz MMKV (instancja domyślna, web: `localStorage`): `spinzy.preferences`
 
 | Operacja | Zachowanie |
 |----------|------------|
-| `readPreferences(): AppPreferences` | Synchroniczny. Nigdy nie rzuca. Brak/uszkodzony zapis → wartości domyślne per pole (FR-017). |
+| `readPreferences(supportedLanguageCodes: readonly string[]): AppPreferences` | Synchroniczny. Nigdy nie rzuca. Kody języków przekazywane z rejestru słowników (`supportedLanguageCodes`), aby moduł nie zależał od rejestru. Brak/uszkodzony zapis → wartości domyślne per pole (FR-017). |
 | `writePreferences(preferences): void` | Zapis całego obiektu. Błąd zapisu łapany i logowany w dev; nie przerywa działania (edge case: brak miejsca). |
 | `clearAllUserData(): void` | Usuwa wszystkie klucze aplikacji z lokalnego magazynu (FR-018; UI w etapie 007). |
 
@@ -31,6 +31,9 @@ Hook UI: `usePreferences()` → `{ preferences, activeLanguageCode, setLanguage(
   — `clearAllUserData` usuwa je wszystkie.
 
 ## Testy kontraktowe (Jest, magazyn w pamięci)
+
+Wywołania `readPreferences(['en', 'pl'])`.
+
 
 - brak zapisu → `{schemaVersion:1, languageCode:null, themeName:'dark'}`
 - `"not json"`, `[]`, `{"schemaVersion":2}` → domyślne
