@@ -105,16 +105,23 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      - run: npm ci
-      - run: npm run build:ios:simulator
-      - name: Boot simulator and install app
+      # First boot on a fresh runner takes minutes, so it overlaps with the native build.
+      - name: Start simulator in background
         run: |
           SIMULATOR_UDID="$(xcrun simctl list devices available --json | node -e '
             const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
-            const iPhone = Object.values(devices).flat().find((device) => device.name.startsWith("iPhone"));
-            process.stdout.write(iPhone.udid);
+            const version = (runtime) => (runtime.match(/iOS-(\d+)-(\d+)/) ?? [0, 0, 0]).slice(1).map(Number);
+            const [newestRuntime] = Object.keys(devices)
+              .filter((runtime) => runtime.includes(".iOS-") && devices[runtime].some((device) => device.name.startsWith("iPhone")))
+              .sort((a, b) => version(b)[0] - version(a)[0] || version(b)[1] - version(a)[1]);
+            process.stdout.write(devices[newestRuntime].find((device) => device.name.startsWith("iPhone")).udid);
           ')"
+          echo "SIMULATOR_UDID=$SIMULATOR_UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$SIMULATOR_UDID"
+      - run: npm ci
+      - run: npm run build:ios:simulator
+      - name: Wait for simulator and install app
+        run: |
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcrun simctl install "$SIMULATOR_UDID" apps/mobile/build/Spinzy.app
       - run: npm run e2e
