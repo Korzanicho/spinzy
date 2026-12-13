@@ -105,8 +105,25 @@ jobs:
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
-      # First boot on a fresh runner takes minutes, so it overlaps with the native build.
-      - name: Start simulator in background
+      # Native compilation dominates the job; ccache keeps warm builds well inside the timeout.
+      - name: Install ccache
+        run: |
+          brew install ccache
+          echo "CCACHE_DIR=$HOME/.ccache" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.ccache
+          key: ios-ccache-${{ github.sha }}
+          restore-keys: ios-ccache-
+      - run: npm ci
+      - run: npm run build:ios:simulator
+        env:
+          USE_CCACHE: '1'
+      - uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ios-ccache-${{ github.sha }}
+      - name: Boot simulator and install app
         run: |
           SIMULATOR_UDID="$(xcrun simctl list devices available --json | node -e '
             const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
@@ -116,12 +133,7 @@ jobs:
               .sort((a, b) => version(b)[0] - version(a)[0] || version(b)[1] - version(a)[1]);
             process.stdout.write(devices[newestRuntime].find((device) => device.name.startsWith("iPhone")).udid);
           ')"
-          echo "SIMULATOR_UDID=$SIMULATOR_UDID" >> "$GITHUB_ENV"
           xcrun simctl boot "$SIMULATOR_UDID"
-      - run: npm ci
-      - run: npm run build:ios:simulator
-      - name: Wait for simulator and install app
-        run: |
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcrun simctl install "$SIMULATOR_UDID" apps/mobile/build/Spinzy.app
       - run: npm run e2e
