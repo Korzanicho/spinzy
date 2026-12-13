@@ -27,6 +27,8 @@ xcodebuild \
   -configuration Release \
   -sdk iphonesimulator \
   -derivedDataPath "$DERIVED_DATA_DIR" \
+  ARCHS="$(uname -m)" \
+  ONLY_ACTIVE_ARCH=YES \
   CODE_SIGNING_ALLOWED=NO \
   build
 

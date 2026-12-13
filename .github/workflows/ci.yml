@@ -57,6 +57,8 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - run: npm ci
       - run: npm run build:android:release
+        env:
+          ANDROID_ARCHITECTURES: x86_64
       - name: E2E on Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -86,8 +88,19 @@ jobs:
           cache: npm
       - uses: actions/cache@v4
         with:
-          path: ~/Library/Caches/CocoaPods
+          path: |
+            ~/Library/Caches/CocoaPods
+            ~/.cocoapods/repos
           key: ios-${{ runner.os }}-${{ hashFiles('package-lock.json', 'apps/mobile/app.config.ts') }}
+      # The CocoaPods CDN intermittently refuses the first trunk registration on fresh runners.
+      - name: Register CocoaPods trunk
+        run: |
+          for attempt in 1 2 3 4 5; do
+            pod repo list | grep -q '^trunk' && exit 0
+            pod repo add-cdn trunk https://cdn.cocoapods.org/ && exit 0
+            sleep $((attempt * 10))
+          done
+          exit 1
       - name: Install Maestro
         run: |
           curl -fsSL "https://get.maestro.mobile.dev" | bash
