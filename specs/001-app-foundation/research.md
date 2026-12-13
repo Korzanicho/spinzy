@@ -68,7 +68,7 @@ przy tych samych możliwościach.
 - Biblioteka: **i18next + react-i18next** (fallback `en`, interpolacja, reguły liczby
   mnogiej przez `Intl.PluralRules` — potrzebne w etapach 004+).
 - Słowniki: pliki JSON `apps/mobile/src/i18n/locales/<kod>.json` zgodne ze schematem
-  [contracts/locale-dictionary.schema.json](./contracts/locale-dictionary.schema.json);
+  [apps/mobile/src/i18n/localeDictionary.schema.json](../../apps/mobile/src/i18n/localeDictionary.schema.json);
   każdy zawiera `nativeName` (FR-012) i `messages`.
 - Rejestr języków odkrywa słowniki automatycznie przez `require.context` (Metro, włączone
   przez Expo Router; w Jest — transform `babel-plugin-require-context-hook` tylko w

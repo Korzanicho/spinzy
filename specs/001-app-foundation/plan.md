@@ -18,13 +18,16 @@ współdzielony pakiet logiki (003). Szczegóły i alternatywy: [research.md](./
 
 ## Technical Context
 
-**Language/Version**: TypeScript 5.x (`strict`), Node LTS (24 w `.nvmrc`, `engines >=22.13`)
+**Language/Version**: TypeScript 6.0 (`strict`; <6.1 wymagane przez `typescript-eslint`), Node LTS (24 w `.nvmrc`, `engines >=22.13`)
 
 **Primary Dependencies**: Expo SDK 58 (React Native 0.88, React 19.3, New Architecture),
 `expo-router`, `expo-localization`, `expo-font` + `@expo-google-fonts/nunito`,
 `expo-splash-screen`, `expo-system-ui`, `react-native-safe-area-context`,
-`react-native-mmkv`, `i18next` + `react-i18next`; dev: ESLint (+ `eslint-plugin-i18next`),
-Prettier, `jscpd` — uzasadnienie każdej w research R1–R10
+`react-native-mmkv`, `i18next` + `react-i18next`, `@expo/vector-icons` (ikona zaznaczenia
+opcji — wybór nie tylko kolorem, FR-022; dołączona do Expo, brak alternatywy w platformie);
+dev: ESLint (+ `eslint-plugin-i18next`), Prettier, `jscpd`, `ajv` (walidacja słowników względem
+JSON Schema w teście kompletności — jedna definicja schematu zamiast ręcznych sprawdzeń) —
+uzasadnienie pozostałych w research R1–R10
 
 **Storage**: MMKV (lokalnie na urządzeniu; web → `localStorage`), klucz `spinzy.preferences`
 
@@ -79,7 +82,7 @@ specs/001-app-foundation/
 ├── quickstart.md        # Phase 1
 ├── contracts/           # Phase 1
 │   ├── developer-commands.md
-│   ├── locale-dictionary.schema.json   # przenoszony do apps/mobile/src/i18n/ w T019 (jedno źródło)
+│   │   (schemat słownika przeniesiony do apps/mobile/src/i18n/localeDictionary.schema.json)
 │   ├── preferences-storage.md
 │   └── ui-screens.md
 ├── checklists/

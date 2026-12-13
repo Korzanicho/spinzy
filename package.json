@@ -1,0 +1,45 @@
+{
+  "name": "spinzy",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint --max-warnings 0 .",
+    "lint:duplication": "jscpd",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm test --workspace apps/mobile",
+    "verify": "npm run format:check && npm run lint && npm run lint:duplication && npm run typecheck && npm test",
+    "web": "npm run web --workspace apps/mobile",
+    "web:export": "npm run web:export --workspace apps/mobile",
+    "android": "npm run android --workspace apps/mobile",
+    "ios": "npm run ios --workspace apps/mobile",
+    "build:android:release": "bash scripts/build-android-release.sh",
+    "build:ios:simulator": "bash scripts/build-ios-simulator.sh",
+    "e2e": "maestro test apps/mobile/.maestro"
+  },
+  "overrides": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^26.6.12",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-i18next": "^6.1.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "jscpd": "^5.4.3",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0"
+  }
+}

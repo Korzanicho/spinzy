@@ -20,10 +20,7 @@
       "minProperties": 1,
       "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9]*$" },
       "additionalProperties": {
-        "oneOf": [
-          { "type": "string", "minLength": 1 },
-          { "$ref": "#/$defs/messageTree" }
-        ]
+        "oneOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/messageTree" }]
       }
     }
   }

@@ -1,0 +1,23 @@
+appId: com.spinzy.app
+name: Switch interface language and keep it after restart
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: home-open-settings
+- tapOn:
+    id: settings-language-en
+- assertVisible: Settings
+- assertVisible: Language
+- launchApp:
+    clearState: false
+- assertVisible: New game
+- tapOn:
+    id: home-open-settings
+- tapOn:
+    id: settings-language-pl
+- assertVisible: Ustawienia
+- assertVisible: Język
+- launchApp:
+    clearState: false
+- assertVisible: Nowa gra

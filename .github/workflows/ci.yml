@@ -1,0 +1,113 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run lint:duplication
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run web:export
+
+  android:
+    name: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run build:android:release
+      - name: E2E on Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: |
+            adb install -r apps/mobile/build/spinzy-release.apk
+            npm run e2e
+            adb shell settings put system font_scale 2.0
+            maestro test apps/mobile/.maestro/launch-offline.yaml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spinzy-android-release-apk
+          path: apps/mobile/build/spinzy-release.apk
+
+  ios:
+    name: ios
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: ~/Library/Caches/CocoaPods
+          key: ios-${{ runner.os }}-${{ hashFiles('package-lock.json', 'apps/mobile/app.config.ts') }}
+      - name: Install Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run build:ios:simulator
+      - name: Boot simulator and install app
+        run: |
+          SIMULATOR_UDID="$(xcrun simctl list devices available --json | node -e '
+            const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            const iPhone = Object.values(devices).flat().find((device) => device.name.startsWith("iPhone"));
+            process.stdout.write(iPhone.udid);
+          ')"
+          xcrun simctl boot "$SIMULATOR_UDID"
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcrun simctl install "$SIMULATOR_UDID" apps/mobile/build/Spinzy.app
+      - run: npm run e2e
+      - name: Zip .app
+        run: cd apps/mobile/build && zip -qr Spinzy.app.zip Spinzy.app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spinzy-ios-simulator-app
+          path: apps/mobile/build/Spinzy.app.zip

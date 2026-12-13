@@ -1,0 +1,44 @@
+appId: com.spinzy.app
+name: Launch offline, open Settings and return Home
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - setAirplaneMode: enabled
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: home-title
+- tapOn:
+    id: home-new-game
+- assertVisible:
+    id: home-coming-soon
+- scrollUntilVisible:
+    element:
+      id: home-open-settings
+    direction: DOWN
+- tapOn:
+    id: home-open-settings
+- assertVisible:
+    id: settings-title
+- scrollUntilVisible:
+    element:
+      id: settings-back
+    direction: DOWN
+- tapOn:
+    id: settings-back
+- assertVisible:
+    id: home-title
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - pressKey: Back
+      - assertNotVisible:
+          id: home-title
+      - launchApp:
+          clearState: false
+      - assertVisible:
+          id: home-title
+      - setAirplaneMode: disabled

@@ -18,8 +18,10 @@ stos nawigacji, `animation: 'none'` przy ograniczeniu ruchu, orientacja pionowa.
 
 | Element | testID | Rola a11y | Etykieta (klucz) | Zachowanie |
 |---------|--------|-----------|------------------|------------|
+| Kontener ekranu | `home-screen` | — | — | Tło `colors.background` aktywnego motywu. |
 | Nazwa aplikacji | `home-title` | `header` | `app.name` | — |
 | Przycisk „Nowa gra” | `home-new-game` | `button` | `home.newGame` | Pokazuje komunikat `home.newGameComingSoon` (ogłaszany czytnikowi ekranu); brak nawigacji. |
+| Komunikat „wkrótce” | `home-coming-soon` | tekst (`accessibilityLiveRegion="polite"`) | `home.newGameComingSoon` | Widoczny po naciśnięciu „Nowa gra”. |
 | Wejście do ustawień | `home-open-settings` | `button` | `home.openSettings` | `router.push('/settings')`. |
 
 Systemowe „wstecz” na Home: Android — domyślne zachowanie platformy (wyjście/minimalizacja);
@@ -29,6 +31,7 @@ iOS — brak akcji.
 
 | Element | testID | Rola a11y | Etykieta (klucz) | Stan a11y |
 |---------|--------|-----------|------------------|-----------|
+| Kontener ekranu | `settings-screen` | — | — | Tło `colors.background` aktywnego motywu. |
 | Tytuł | `settings-title` | `header` | `settings.title` | — |
 | Powrót | `settings-back` | `button` | `settings.back` | Natywny przycisk nagłówka/gest też wraca. |
 | Grupa języka | `settings-language` | `radiogroup` | `settings.language` | — |

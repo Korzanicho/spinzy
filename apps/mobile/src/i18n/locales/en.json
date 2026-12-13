@@ -1,0 +1,21 @@
+{
+  "nativeName": "English",
+  "messages": {
+    "app": {
+      "name": "Spinzy"
+    },
+    "home": {
+      "newGame": "New game",
+      "newGameComingSoon": "New game is coming soon.",
+      "openSettings": "Settings"
+    },
+    "settings": {
+      "title": "Settings",
+      "back": "Back",
+      "language": "Language",
+      "theme": "Theme",
+      "themeDark": "Dark",
+      "themeLight": "Light"
+    }
+  }
+}

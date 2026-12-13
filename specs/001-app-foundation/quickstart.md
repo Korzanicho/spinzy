@@ -41,7 +41,8 @@ npm test && npm run web
 ```
 
 **Oczekiwane**: testy zielone; w Ustawieniach pojawia się „Deutsch”. `git diff --stat`
-pokazuje wyłącznie plik słownika. Usuń plik po weryfikacji.
+pokazuje wyłącznie plik słownika. Usuń plik po weryfikacji. Uruchomiony wcześniej serwer
+(zwłaszcza z `CI=1`, który wyłącza obserwację plików) zrestartuj, aby Metro wykrył nowy plik.
 
 ## 3. Weryfikacja na web przez Chrome DevTools MCP (US1–US3, US5, SC-008)
 
@@ -59,7 +60,8 @@ npm run web   # http://localhost:8081
    `selected`/`checked` (US5 AS2).
 8. Emulacja `prefers-reduced-motion: reduce` → przejścia bez animacji (US5 AS3).
 9. Panel Network: 0 żądań poza zasobami lokalnego serwera deweloperskiego (SC-010).
-10. Ustaw w `localStorage` klucz `spinzy.preferences` na `"zepsute"` → przeładuj → start
+10. Ustaw w `localStorage` klucz `spinzy.preferences` (na web MMKV dodaje prefiks:
+    `mmkv.default\spinzy.preferences`) na `"zepsute"` → przeładuj → start
     z domyślnymi (edge case, FR-017).
 
 ## 4. Natywnie — Android i iOS (US1, SC-001, SC-004, SC-010)

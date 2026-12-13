@@ -45,7 +45,7 @@ domyślnymi; podniesienie `schemaVersion` tylko przy zmianie niekompatybilnej.
 ## 2. LocaleDictionary — słownik tłumaczeń
 
 Plik `apps/mobile/src/i18n/locales/<languageCode>.json`, schemat:
-[contracts/locale-dictionary.schema.json](./contracts/locale-dictionary.schema.json).
+[apps/mobile/src/i18n/localeDictionary.schema.json](../../apps/mobile/src/i18n/localeDictionary.schema.json).
 
 | Pole | Typ | Reguły |
 |------|-----|--------|
