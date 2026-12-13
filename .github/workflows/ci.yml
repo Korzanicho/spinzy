@@ -114,6 +114,19 @@ jobs:
           brew install ccache
           echo "CCACHE_BINARY=$(command -v ccache)" >> "$GITHUB_ENV"
       - run: npm ci
+      # First boot spends minutes in simulator data migration, so it overlaps with the (cached) native build.
+      - name: Start simulator in background
+        run: |
+          SIMULATOR_UDID="$(xcrun simctl list devices available --json | node -e '
+            const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
+            const version = (runtime) => (runtime.match(/iOS-(\d+)-(\d+)/) ?? [0, 0, 0]).slice(1).map(Number);
+            const [newestRuntime] = Object.keys(devices)
+              .filter((runtime) => runtime.includes(".iOS-") && devices[runtime].some((device) => device.name.startsWith("iPhone")))
+              .sort((a, b) => version(b)[0] - version(a)[0] || version(b)[1] - version(a)[1]);
+            process.stdout.write(devices[newestRuntime].find((device) => device.name.startsWith("iPhone")).udid);
+          ')"
+          echo "SIMULATOR_UDID=$SIMULATOR_UDID" >> "$GITHUB_ENV"
+          xcrun simctl boot "$SIMULATOR_UDID"
       - run: npm run build:ios:simulator
         env:
           USE_CCACHE: '1'
@@ -128,17 +141,8 @@ jobs:
             ~/.cocoapods/repos
             ~/Library/Caches/ccache
           key: ios-${{ runner.os }}-${{ github.sha }}
-      - name: Boot simulator and install app
+      - name: Wait for simulator and install app
         run: |
-          SIMULATOR_UDID="$(xcrun simctl list devices available --json | node -e '
-            const { devices } = JSON.parse(require("fs").readFileSync(0, "utf8"));
-            const version = (runtime) => (runtime.match(/iOS-(\d+)-(\d+)/) ?? [0, 0, 0]).slice(1).map(Number);
-            const [newestRuntime] = Object.keys(devices)
-              .filter((runtime) => runtime.includes(".iOS-") && devices[runtime].some((device) => device.name.startsWith("iPhone")))
-              .sort((a, b) => version(b)[0] - version(a)[0] || version(b)[1] - version(a)[1]);
-            process.stdout.write(devices[newestRuntime].find((device) => device.name.startsWith("iPhone")).udid);
-          ')"
-          xcrun simctl boot "$SIMULATOR_UDID"
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
           xcrun simctl install "$SIMULATOR_UDID" apps/mobile/build/Spinzy.app
       - run: npm run e2e
