@@ -1,0 +1,125 @@
+{
+  "$schema": "../../../schema/content-set.v1.schema.json",
+  "schemaVersion": "1.0",
+  "languages": [
+    {
+      "code": "pl",
+      "nativeName": "Polski"
+    },
+    {
+      "code": "en",
+      "nativeName": "English"
+    }
+  ],
+  "packs": [
+    {
+      "id": "starter",
+      "revision": 1,
+      "origin": {
+        "kind": "ai",
+        "source": "content-agent"
+      },
+      "status": "published",
+      "accessPlan": "free",
+      "localizations": {
+        "pl": {
+          "name": "Na start",
+          "description": "Zadania na dobry początek wieczoru.",
+          "provenance": {
+            "kind": "original",
+            "verification": "auto-verified"
+          }
+        },
+        "en": {
+          "name": "Starter",
+          "description": "Challenges to kick off the evening.",
+          "provenance": {
+            "kind": "machine-translation",
+            "sourceLanguage": "pl",
+            "machineTranslationProvider": "example-mt-model",
+            "verification": "unverified"
+          }
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "basics",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "starter",
+      "icon": "sparkles",
+      "accent": "pink",
+      "displayOrder": 0,
+      "isAdultOnly": false,
+      "localizations": {
+        "pl": {
+          "name": "Podstawowe",
+          "description": "Na dobry początek",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "The basics",
+          "description": "A great place to start",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "compliment-marathon",
+      "revision": 1,
+      "origin": {
+        "kind": "ai",
+        "source": "content-agent"
+      },
+      "status": "published",
+      "categoryId": "basics",
+      "audience": "single",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Komplementy",
+          "body": "{gracz}, od teraz mówisz wyłącznie szeptem.",
+          "provenance": {
+            "kind": "original",
+            "verification": "auto-verified"
+          },
+          "endText": "{gracz}, koniec szeptania."
+        },
+        "en": {
+          "title": "Compliments",
+          "body": "{gracz}, from now on, speak only in a whisper.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          },
+          "endText": "{gracz}, the whispering is over."
+        }
+      },
+      "ongoing": {
+        "endCondition": {
+          "kind": "spin-count",
+          "minSpins": 10,
+          "maxSpins": 5
+        }
+      }
+    }
+  ]
+}

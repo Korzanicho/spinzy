@@ -13,3 +13,5 @@ specs/
 .github/agents/
 .github/prompts/
 package-lock.json
+packages/content-model/schema/
+packages/content-model/tests/fixtures/invalid/document.unreadable.content-set.json

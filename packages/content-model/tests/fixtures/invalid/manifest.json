@@ -1,0 +1,324 @@
+{
+  "fixtures": [
+    {
+      "fixture": "document.unreadable.content-set.json",
+      "ruleCode": "document.unreadable",
+      "severity": "error",
+      "fieldPath": "",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "document.not-a-content-set.content-set.json",
+      "ruleCode": "document.not-a-content-set",
+      "severity": "error",
+      "fieldPath": "",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "schema.unsupported-major-version.content-set.json",
+      "ruleCode": "schema.unsupported-major-version",
+      "severity": "error",
+      "fieldPath": "/schemaVersion",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "schema.unsupported-minor-version.content-set.json",
+      "ruleCode": "schema.unsupported-minor-version",
+      "severity": "error",
+      "fieldPath": "/schemaVersion",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "structure.unknown-field.content-set.json",
+      "ruleCode": "structure.unknown-field",
+      "severity": "error",
+      "fieldPath": "/tasks/0/color",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "structure.missing-field.content-set.json",
+      "ruleCode": "structure.missing-field",
+      "severity": "error",
+      "fieldPath": "/packs/0/localizations/en/provenance/machineTranslationProvider",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "structure.invalid-type.content-set.json",
+      "ruleCode": "structure.invalid-type",
+      "severity": "error",
+      "fieldPath": "/tasks/0/isAdultOnly",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "structure.invalid-value.content-set.json",
+      "ruleCode": "structure.invalid-value",
+      "severity": "error",
+      "fieldPath": "/tasks/0/intensity",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/minimal.content-set.json"
+    },
+    {
+      "fixture": "identifier.duplicate.content-set.json",
+      "ruleCode": "identifier.duplicate",
+      "severity": "error",
+      "fieldPath": "/tasks/1/id",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "language.duplicate.content-set.json",
+      "ruleCode": "language.duplicate",
+      "severity": "error",
+      "fieldPath": "/languages/2/code",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "reference.missing-pack.content-set.json",
+      "ruleCode": "reference.missing-pack",
+      "severity": "error",
+      "fieldPath": "/categories/1/packId",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "reference.missing-category.content-set.json",
+      "ruleCode": "reference.missing-category",
+      "severity": "error",
+      "fieldPath": "/tasks/1/categoryId",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "reference.undeclared-language.content-set.json",
+      "ruleCode": "reference.undeclared-language",
+      "severity": "error",
+      "fieldPath": "/packs/0/localizations/de",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "task.source-localization-missing.content-set.json",
+      "ruleCode": "task.source-localization-missing",
+      "severity": "error",
+      "fieldPath": "/tasks/0/sourceLanguage",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "provenance.inconsistent-source-language.content-set.json",
+      "ruleCode": "provenance.inconsistent-source-language",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/provenance/sourceLanguage",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "text.blank.content-set.json",
+      "ruleCode": "text.blank",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/title",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "text.too-long.content-set.json",
+      "ruleCode": "text.too-long",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "public-layer.forbidden-word.content-set.json",
+      "ruleCode": "public-layer.forbidden-word",
+      "severity": "error",
+      "fieldPath": "/packs/0/localizations/pl/name",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/public-layer-substring.content-set.json"
+    },
+    {
+      "fixture": "tag.syntax.content-set.json",
+      "ruleCode": "tag.syntax",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "tag.unknown.content-set.json",
+      "ruleCode": "tag.unknown",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "tag.not-allowed-for-audience.content-set.json",
+      "ruleCode": "tag.not-allowed-for-audience",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/endText",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/tag-boundaries.content-set.json"
+    },
+    {
+      "fixture": "tag.not-allowed-in-field.content-set.json",
+      "ruleCode": "tag.not-allowed-in-field",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/title",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "tag.sponsor-outside-sponsored-task.content-set.json",
+      "ruleCode": "tag.sponsor-outside-sponsored-task",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "tag.localization-mismatch.content-set.json",
+      "ruleCode": "tag.localization-mismatch",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/en/body",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/tag-boundaries.content-set.json"
+    },
+    {
+      "fixture": "timer.multiple.content-set.json",
+      "ruleCode": "timer.multiple",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "timer.out-of-range.content-set.json",
+      "ruleCode": "timer.out-of-range",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "tests/fixtures/valid/tag-boundaries.content-set.json"
+    },
+    {
+      "fixture": "timer.in-ongoing-task.content-set.json",
+      "ruleCode": "timer.in-ongoing-task",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "ongoing.spin-range-order.content-set.json",
+      "ruleCode": "ongoing.spin-range-order",
+      "severity": "error",
+      "fieldPath": "/tasks/0/ongoing/endCondition",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "ongoing.end-text-missing.content-set.json",
+      "ruleCode": "ongoing.end-text-missing",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/en/endText",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "ongoing.end-text-unexpected.content-set.json",
+      "ruleCode": "ongoing.end-text-unexpected",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/endText",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "alternative.without-drinking-flag.content-set.json",
+      "ruleCode": "alternative.without-drinking-flag",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/alternativeBody",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "alternative.tag-mismatch.content-set.json",
+      "ruleCode": "alternative.tag-mismatch",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/alternativeBody",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "task.minimum-players-below-derived.content-set.json",
+      "ruleCode": "task.minimum-players-below-derived",
+      "severity": "error",
+      "fieldPath": "/tasks/0/minimumPlayers",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "pack.availability-window-order.content-set.json",
+      "ruleCode": "pack.availability-window-order",
+      "severity": "error",
+      "fieldPath": "/packs/0/availabilityWindow",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "pack.without-categories.content-set.json",
+      "ruleCode": "pack.without-categories",
+      "severity": "warning",
+      "fieldPath": "/packs/1",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "category.without-tasks.content-set.json",
+      "ruleCode": "category.without-tasks",
+      "severity": "warning",
+      "fieldPath": "/categories/1",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "category.no-published-tasks.content-set.json",
+      "ruleCode": "category.no-published-tasks",
+      "severity": "warning",
+      "fieldPath": "/categories/1",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "release.published-references-unpublished.content-set.json",
+      "ruleCode": "release.published-references-unpublished",
+      "severity": "error",
+      "fieldPath": "/tasks/0/categoryId",
+      "mode": "release",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "availability.missing-parent-localization.content-set.json",
+      "ruleCode": "availability.missing-parent-localization",
+      "severity": "warning",
+      "fieldPath": "/tasks/0/localizations/en",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
+      "fixture": "public-layer.word-list-missing.content-set.json",
+      "ruleCode": "public-layer.word-list-missing",
+      "severity": "warning",
+      "fieldPath": "/languages/2/code",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    }
+  ]
+}

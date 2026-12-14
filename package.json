@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22.13"
+    "node": ">=22.18"
   },
   "scripts": {
     "format": "prettier --write .",
@@ -14,7 +14,7 @@
     "lint": "eslint --max-warnings 0 .",
     "lint:duplication": "jscpd",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test": "npm test --workspace apps/mobile",
+    "test": "npm test --workspaces --if-present",
     "verify": "npm run format:check && npm run lint && npm run lint:duplication && npm run typecheck && npm test",
     "web": "npm run web --workspace apps/mobile",
     "web:export": "npm run web:export --workspace apps/mobile",
@@ -22,7 +22,8 @@
     "ios": "npm run ios --workspace apps/mobile",
     "build:android:release": "bash scripts/build-android-release.sh",
     "build:ios:simulator": "bash scripts/build-ios-simulator.sh",
-    "e2e": "maestro test apps/mobile/.maestro"
+    "e2e": "maestro test apps/mobile/.maestro",
+    "content:validate": "npm run validate --workspace @spinzy/content-model --"
   },
   "overrides": {
     "react": "19.3.0",

@@ -1,0 +1,762 @@
+{
+  "$schema": "../schema/content-set.v1.schema.json",
+  "schemaVersion": "1.0",
+  "languages": [
+    {
+      "code": "pl",
+      "nativeName": "Polski"
+    },
+    {
+      "code": "en",
+      "nativeName": "English"
+    }
+  ],
+  "packs": [
+    {
+      "id": "starter",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "accessPlan": "free",
+      "localizations": {
+        "pl": {
+          "name": "Na start",
+          "description": "Proste zadania na pierwsze rundy.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "Starter",
+          "description": "Easy challenges for the first rounds.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "after-dark",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "accessPlan": "premium",
+      "localizations": {
+        "pl": {
+          "name": "Po zmroku",
+          "description": "Odważniejsze zadania dla zgranej ekipy.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "After dark",
+          "description": "Bolder challenges for a close crew.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "memories-pack",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "accessPlan": "paid",
+      "localizations": {
+        "pl": {
+          "name": "Wspomnienia",
+          "description": "Historie, do których chce się wracać.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "Memories",
+          "description": "Stories worth going back to.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "new-year-party",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "accessPlan": "sponsored",
+      "availabilityWindow": {
+        "startsAt": "2026-12-31T18:00:00+01:00",
+        "endsAt": "2027-01-01T06:00:00+01:00"
+      },
+      "localizations": {
+        "pl": {
+          "name": "Sylwester",
+          "description": "Zadania na noc sylwestrową.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "New Year's Eve",
+          "description": "Challenges for New Year's Eve.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    }
+  ],
+  "categories": [
+    {
+      "id": "basics",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "starter",
+      "icon": "sparkles",
+      "accent": "pink",
+      "displayOrder": 0,
+      "isAdultOnly": false,
+      "localizations": {
+        "pl": {
+          "name": "Podstawowe",
+          "description": "Na dobry początek",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "The basics",
+          "description": "A great place to start",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "funny",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "starter",
+      "icon": "smile",
+      "accent": "blue",
+      "displayOrder": 1,
+      "isAdultOnly": false,
+      "localizations": {
+        "pl": {
+          "name": "Śmieszne",
+          "description": "Śmiech gwarantowany",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "Funny",
+          "description": "Laughs guaranteed",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "daring",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "after-dark",
+      "icon": "flame",
+      "accent": "lime",
+      "displayOrder": 0,
+      "isAdultOnly": true,
+      "localizations": {
+        "pl": {
+          "name": "Odważne",
+          "description": "Podkręć atmosferę",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "Daring",
+          "description": "Turn up the heat",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "couples",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "after-dark",
+      "icon": "heart",
+      "accent": "pink",
+      "displayOrder": 1,
+      "isAdultOnly": false,
+      "localizations": {
+        "pl": {
+          "name": "Pary",
+          "description": "Lepiej we dwoje",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "Couples",
+          "description": "Better together",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "memories",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "memories-pack",
+      "icon": "camera",
+      "accent": "blue",
+      "displayOrder": 0,
+      "isAdultOnly": false,
+      "localizations": {
+        "pl": {
+          "name": "Wspomnienia",
+          "description": "Wróćmy do tego",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "Memories",
+          "description": "Take a trip back",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "new-year",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "packId": "new-year-party",
+      "icon": "party",
+      "accent": "lime",
+      "displayOrder": 0,
+      "isAdultOnly": false,
+      "localizations": {
+        "pl": {
+          "name": "Sylwester",
+          "description": "Za nowe początki",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "name": "New Year",
+          "description": "To new beginnings",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "late-night-snack",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "basics",
+      "audience": "single",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": true,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Nocne gastro",
+          "body": "{gracz}, jeśli nocne jedzenie zawsze zostaje tylko dla ciebie, napij się albo wykonaj zadanie. Następnym razem pomyśl o przyjaciołach.",
+          "alternativeBody": "{gracz}, jeśli nocne jedzenie zawsze zostaje tylko dla ciebie, weź punkt karny. Następnym razem pomyśl o przyjaciołach.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Late-night snack",
+          "body": "{gracz}, if your late-night snack always stays yours alone, take a sip or do a challenge. Think of your friends next time.",
+          "alternativeBody": "{gracz}, if your late-night snack always stays yours alone, take a penalty point. Think of your friends next time.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "good-qualities",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "basics",
+      "audience": "single",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Komplementy",
+          "body": "{gracz}, wymieniaj zalety wskazanej osoby, aż skończy się czas. Wskazana osoba: {losowy_gracz}. {timer:45}",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Compliments",
+          "body": "{gracz}, list the good qualities of the chosen person until time runs out. Chosen person: {losowy_gracz}. {timer:45}",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "car-brands",
+      "revision": 2,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "funny",
+      "audience": "everyone",
+      "intensity": "standard",
+      "isAdultOnly": false,
+      "referencesDrinking": true,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Marki aut",
+          "body": "{wszyscy}: wymieniajcie po kolei marki aut. Osoba, która pierwsza się zatnie, pije łyk albo wykonuje zadanie.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Car brands",
+          "body": "{wszyscy}: take turns naming car brands. The first to get stuck takes a sip or does a challenge.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "the-wave",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "funny",
+      "audience": "single",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": true,
+      "sourceLanguage": "pl",
+      "ongoing": {
+        "endCondition": {
+          "kind": "spin-count",
+          "minSpins": 5,
+          "maxSpins": 10
+        }
+      },
+      "localizations": {
+        "pl": {
+          "title": "Machanie",
+          "body": "{gracz}, od teraz przed napiciem się trzeba komuś pomachać. Cel machania: {losowy_gracz}.",
+          "alternativeBody": "{gracz}, od teraz przed każdą swoją turą trzeba komuś pomachać. Cel machania: {losowy_gracz}.",
+          "endText": "{gracz}, koniec machania!",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "The wave",
+          "body": "{gracz}, from now on, wave before every sip. Wave target: {losowy_gracz}.",
+          "alternativeBody": "{gracz}, from now on, wave before each of your turns. Wave target: {losowy_gracz}.",
+          "endText": "{gracz}, no more waving!",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "whisper-round",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "funny",
+      "audience": "everyone",
+      "intensity": "standard",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "ongoing": {
+        "endCondition": {
+          "kind": "spin-count",
+          "minSpins": 3,
+          "maxSpins": 3
+        }
+      },
+      "localizations": {
+        "pl": {
+          "title": "Szeptana runda",
+          "body": "{wszyscy}: przez kolejne obroty mówicie wyłącznie szeptem.",
+          "endText": "{wszyscy}: koniec szeptania, można mówić normalnie.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Whisper round",
+          "body": "{wszyscy}: for the next spins, speak only in a whisper.",
+          "endText": "{wszyscy}: the whispering is over, talk normally again.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "question-triangle",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "funny",
+      "audience": "single",
+      "intensity": "standard",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "minimumPlayers": 3,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Trójkąt pytań",
+          "body": "{gracz} zadaje pytanie, a dwie osoby odpowiadają na wyścigi. Odpowiadają: {losowy_gracz} i {losowy_gracz_2}. Kolejny obrót: {nastepny_gracz}.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Question triangle",
+          "body": "{gracz} asks a question and two people race to answer. Answering: {losowy_gracz} and {losowy_gracz_2}. Next spin: {nastepny_gracz}.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "bold-confession",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "daring",
+      "audience": "single",
+      "intensity": "daring",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Odważne wyznanie",
+          "body": "{gracz}, opowiedz o najbardziej szalonej rzeczy, jaka zdarzyła ci się na imprezie.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Bold confession",
+          "body": "{gracz}, tell the story of the wildest thing that has ever happened to you at a party.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "cheek-kiss",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "couples",
+      "audience": "single",
+      "intensity": "standard",
+      "isAdultOnly": true,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Buziak w policzek",
+          "body": "{gracz}, daj buziaka w policzek wskazanej osobie. Wskazana osoba: {losowy_gracz}.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Cheek kiss",
+          "body": "{gracz}, give the chosen person a kiss on the cheek. Chosen person: {losowy_gracz}.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "first-meeting",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "memories",
+      "audience": "everyone",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Pierwsze spotkanie",
+          "body": "{wszyscy}: każda osoba opowiada, jak poznała osobę siedzącą po prawej stronie.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "First meeting",
+          "body": "{wszyscy}: each person tells how they met the person sitting on their right.",
+          "provenance": {
+            "kind": "machine-translation",
+            "sourceLanguage": "pl",
+            "machineTranslationProvider": "example-mt-model",
+            "verification": "unverified"
+          }
+        }
+      }
+    },
+    {
+      "id": "resolutions",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "new-year",
+      "audience": "everyone",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "localizations": {
+        "pl": {
+          "title": "Postanowienia",
+          "body": "{wszyscy}: każda osoba zdradza jedno postanowienie noworoczne. Liczba graczy: {liczba_graczy}. Runda: {numer_rundy}.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Resolutions",
+          "body": "{wszyscy}: each person shares one New Year's resolution. Players: {liczba_graczy}. Round: {numer_rundy}.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "themed-toasts",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "new-year",
+      "audience": "everyone",
+      "intensity": "standard",
+      "isAdultOnly": false,
+      "referencesDrinking": true,
+      "sourceLanguage": "pl",
+      "ongoing": {
+        "endCondition": {
+          "kind": "duration",
+          "minutes": 15
+        }
+      },
+      "sponsorship": {
+        "sponsorName": "Example Partner"
+      },
+      "localizations": {
+        "pl": {
+          "title": "Toasty z motywem",
+          "body": "{wszyscy}: przez najbliższy czas każdy toast musi mieć motyw. Partner rundy: {sponsor}.",
+          "endText": "{wszyscy}: koniec toastów z motywem. Partner rundy: {sponsor}.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Themed toasts",
+          "body": "{wszyscy}: for a while, every toast needs a theme. Round partner: {sponsor}.",
+          "endText": "{wszyscy}: themed toasts are over. Round partner: {sponsor}.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    },
+    {
+      "id": "toast-for-the-crew",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "new-year",
+      "audience": "single",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": true,
+      "sourceLanguage": "pl",
+      "sponsorship": {
+        "sponsorName": "Example Partner"
+      },
+      "localizations": {
+        "pl": {
+          "title": "Chwila dla ekipy",
+          "body": "{gracz}, wznieś toast za osobę po lewej stronie. Partner chwili: {sponsor}.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "A moment for the crew",
+          "body": "{gracz}, raise a toast to the person on your left. Moment partner: {sponsor}.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
+    }
+  ]
+}

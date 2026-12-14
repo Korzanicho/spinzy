@@ -1,0 +1,767 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:spinzy:schema:content-set:v1",
+  "title": "Spinzy content set, schema version 1.0",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string"
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+      },
+      "additionalProperties": {}
+    },
+    "languages": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "nativeName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "nativeName"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "origin": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "human",
+                  "ai",
+                  "import"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "published",
+              "retired"
+            ]
+          },
+          "extensions": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            "additionalProperties": {}
+          },
+          "accessPlan": {
+            "type": "string",
+            "enum": [
+              "free",
+              "premium",
+              "paid",
+              "sponsored"
+            ]
+          },
+          "availabilityWindow": {
+            "type": "object",
+            "properties": {
+              "startsAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "endsAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              }
+            },
+            "required": [
+              "startsAt",
+              "endsAt"
+            ],
+            "additionalProperties": false
+          },
+          "localizations": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "provenance": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "original"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "human-translation"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "sourceLanguage",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "machine-translation"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "machineTranslationProvider": {
+                          "type": "string"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "sourceLanguage",
+                        "machineTranslationProvider",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "description",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "origin",
+          "status",
+          "accessPlan",
+          "localizations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "origin": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "human",
+                  "ai",
+                  "import"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "published",
+              "retired"
+            ]
+          },
+          "extensions": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            "additionalProperties": {}
+          },
+          "packId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "icon": {
+            "type": "string",
+            "enum": [
+              "sparkles",
+              "smile",
+              "flame",
+              "heart",
+              "camera",
+              "party"
+            ]
+          },
+          "accent": {
+            "type": "string",
+            "enum": [
+              "pink",
+              "blue",
+              "lime"
+            ]
+          },
+          "displayOrder": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "isAdultOnly": {
+            "type": "boolean"
+          },
+          "localizations": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "provenance": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "original"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "human-translation"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "sourceLanguage",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "machine-translation"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "machineTranslationProvider": {
+                          "type": "string"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "sourceLanguage",
+                        "machineTranslationProvider",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "description",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "origin",
+          "status",
+          "packId",
+          "icon",
+          "accent",
+          "displayOrder",
+          "isAdultOnly",
+          "localizations"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "origin": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "human",
+                  "ai",
+                  "import"
+                ]
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in-review",
+              "published",
+              "retired"
+            ]
+          },
+          "extensions": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+            },
+            "additionalProperties": {}
+          },
+          "categoryId": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "audience": {
+            "type": "string",
+            "enum": [
+              "single",
+              "everyone"
+            ]
+          },
+          "intensity": {
+            "type": "string",
+            "enum": [
+              "mild",
+              "standard",
+              "daring"
+            ]
+          },
+          "isAdultOnly": {
+            "type": "boolean"
+          },
+          "referencesDrinking": {
+            "type": "boolean"
+          },
+          "minimumPlayers": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 9007199254740991
+          },
+          "sourceLanguage": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}$"
+          },
+          "ongoing": {
+            "type": "object",
+            "properties": {
+              "endCondition": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "spin-count"
+                      },
+                      "minSpins": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 50
+                      },
+                      "maxSpins": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 50
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "minSpins",
+                      "maxSpins"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "const": "duration"
+                      },
+                      "minutes": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 120
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "minutes"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "endCondition"
+            ],
+            "additionalProperties": false
+          },
+          "sponsorship": {
+            "type": "object",
+            "properties": {
+              "sponsorName": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sponsorName"
+            ],
+            "additionalProperties": false
+          },
+          "localizations": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                },
+                "alternativeBody": {
+                  "type": "string"
+                },
+                "endText": {
+                  "type": "string"
+                },
+                "provenance": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "original"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "human-translation"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "sourceLanguage",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "kind": {
+                          "type": "string",
+                          "const": "machine-translation"
+                        },
+                        "sourceLanguage": {
+                          "type": "string",
+                          "pattern": "^[a-z]{2,3}$"
+                        },
+                        "machineTranslationProvider": {
+                          "type": "string"
+                        },
+                        "verification": {
+                          "type": "string",
+                          "enum": [
+                            "unverified",
+                            "auto-verified",
+                            "human-verified"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "sourceLanguage",
+                        "machineTranslationProvider",
+                        "verification"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "title",
+                "body",
+                "provenance"
+              ],
+              "additionalProperties": false
+            },
+            "minProperties": 1
+          }
+        },
+        "required": [
+          "id",
+          "revision",
+          "origin",
+          "status",
+          "categoryId",
+          "audience",
+          "intensity",
+          "isAdultOnly",
+          "referencesDrinking",
+          "sourceLanguage",
+          "localizations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "languages",
+    "packs",
+    "categories",
+    "tasks"
+  ],
+  "additionalProperties": false
+}

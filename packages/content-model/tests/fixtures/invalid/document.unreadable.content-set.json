@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../schema/content-set.v1.schema.json",
+  "schemaVersion": "1.0",
+  "languages": [
+    { "code": "pl", "nativeName": "Polski" },
+    { "code": "en", "nativeName": "English" }
+  ],
+  "packs": [
+    {
+      "id": "starter

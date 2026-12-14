@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "1.0",
+  "gameMinimumPlayers": 2,
+  "contentLimits": {
+    "elementId": {
+      "minLength": 3,
+      "maxLength": 64
+    },
+    "languageNativeName": {
+      "maxLength": 32
+    },
+    "originSource": {
+      "maxLength": 200
+    },
+    "machineTranslationProvider": {
+      "maxLength": 100
+    },
+    "packName": {
+      "maxLength": 32
+    },
+    "packDescription": {
+      "maxLength": 160
+    },
+    "categoryName": {
+      "maxLength": 24
+    },
+    "categoryDescription": {
+      "maxLength": 60
+    },
+    "sponsorName": {
+      "maxLength": 40
+    },
+    "taskTitle": {
+      "maxLength": 40
+    },
+    "taskBody": {
+      "maxLength": 280
+    },
+    "taskAlternativeBody": {
+      "maxLength": 280
+    },
+    "taskEndText": {
+      "maxLength": 160
+    },
+    "ongoingSpins": {
+      "minimum": 1,
+      "maximum": 50
+    },
+    "ongoingMinutes": {
+      "minimum": 1,
+      "maximum": 120
+    },
+    "timerSeconds": {
+      "minimum": 5,
+      "maximum": 300
+    },
+    "taskMinimumPlayers": {
+      "minimum": 2
+    }
+  },
+  "closedLists": {
+    "accessPlans": [
+      "free",
+      "premium",
+      "paid",
+      "sponsored"
+    ],
+    "categoryAccents": [
+      "pink",
+      "blue",
+      "lime"
+    ],
+    "categoryIcons": [
+      "sparkles",
+      "smile",
+      "flame",
+      "heart",
+      "camera",
+      "party"
+    ],
+    "ongoingEndConditionKinds": [
+      "spin-count",
+      "duration"
+    ],
+    "originKinds": [
+      "human",
+      "ai",
+      "import"
+    ],
+    "provenanceKinds": [
+      "original",
+      "human-translation",
+      "machine-translation"
+    ],
+    "tagPlacements": [
+      "base-form",
+      "agreement-neutral-number",
+      "standalone"
+    ],
+    "taskAudiences": [
+      "single",
+      "everyone"
+    ],
+    "taskIntensities": [
+      "mild",
+      "standard",
+      "daring"
+    ],
+    "taskLocalizationTemplateFields": [
+      "body",
+      "alternativeBody",
+      "endText"
+    ],
+    "verificationStatuses": [
+      "unverified",
+      "auto-verified",
+      "human-verified"
+    ],
+    "workflowStatuses": [
+      "draft",
+      "in-review",
+      "published",
+      "retired"
+    ]
+  },
+  "patterns": {
+    "elementId": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+    "languageCode": "^[a-z]{2,3}$",
+    "extensionKey": "^[a-z][a-z0-9]*(?:\\.[a-z0-9-]+)+$"
+  },
+  "tagCatalog": [
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "gracz",
+      "requiredPlayers": 1,
+      "placement": "base-form",
+      "description": {
+        "en": "Name of the player whose turn it is.",
+        "pl": "Imię osoby, której jest tura."
+      },
+      "example": {
+        "en": "{gracz}, tell a joke.",
+        "pl": "{gracz}, opowiedz dowcip."
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "losowy_gracz",
+      "requiredPlayers": 2,
+      "placement": "base-form",
+      "description": {
+        "en": "Name of a random other player.",
+        "pl": "Imię losowej innej osoby z ekipy."
+      },
+      "example": {
+        "en": "{gracz}, pick a song. Partner: {losowy_gracz}.",
+        "pl": "{gracz}, wybierz piosenkę. Partner do duetu: {losowy_gracz}."
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "losowy_gracz_2",
+      "requiredPlayers": 3,
+      "placement": "base-form",
+      "description": {
+        "en": "Name of a second random player, different from {losowy_gracz}.",
+        "pl": "Imię drugiej losowej osoby, innej niż {losowy_gracz}."
+      },
+      "example": {
+        "en": "Duel: {losowy_gracz} vs {losowy_gracz_2}.",
+        "pl": "Pojedynek: {losowy_gracz} kontra {losowy_gracz_2}."
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "nastepny_gracz",
+      "requiredPlayers": 2,
+      "placement": "base-form",
+      "description": {
+        "en": "Name of the player whose turn comes next.",
+        "pl": "Imię osoby, która ma następną turę."
+      },
+      "example": {
+        "en": "Judge of this round: {nastepny_gracz}.",
+        "pl": "Sędzia tej rundy: {nastepny_gracz}."
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "wszyscy",
+      "requiredPlayers": 1,
+      "placement": "base-form",
+      "description": {
+        "en": "The whole group (rendered as a group label, e.g. \"Everyone\").",
+        "pl": "Cała ekipa (wstawiane jako nazwa grupy, np. „Wszyscy”)."
+      },
+      "example": {
+        "en": "{wszyscy}: cheers!",
+        "pl": "{wszyscy}: na zdrowie!"
+      }
+    },
+    {
+      "parameter": {
+        "kind": "integer",
+        "minimum": 5,
+        "maximum": 300,
+        "unit": "seconds"
+      },
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": true,
+      "allowedFields": [
+        "body",
+        "alternativeBody"
+      ],
+      "maxOccurrencesPerText": 1,
+      "name": "timer",
+      "requiredPlayers": 1,
+      "placement": "standalone",
+      "description": {
+        "en": "Countdown timer with the given number of seconds; makes the task timed.",
+        "pl": "Odliczanie podanej liczby sekund; czyni zadanie zadaniem na czas."
+      },
+      "example": {
+        "en": "Name ten car brands. {timer:30}",
+        "pl": "Wymień dziesięć marek aut. {timer:30}"
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "liczba_graczy",
+      "requiredPlayers": 1,
+      "placement": "agreement-neutral-number",
+      "description": {
+        "en": "Number of players in the game.",
+        "pl": "Liczba osób w grze."
+      },
+      "example": {
+        "en": "Players: {liczba_graczy}.",
+        "pl": "Liczba graczy: {liczba_graczy}."
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": false,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "numer_rundy",
+      "requiredPlayers": 1,
+      "placement": "agreement-neutral-number",
+      "description": {
+        "en": "Number of the current round.",
+        "pl": "Numer bieżącej rundy."
+      },
+      "example": {
+        "en": "Round {numer_rundy}: switch seats.",
+        "pl": "Runda {numer_rundy}: zamiana miejsc."
+      }
+    },
+    {
+      "parameter": null,
+      "allowedAudiences": [
+        "single",
+        "everyone"
+      ],
+      "requiresSponsorship": true,
+      "forbiddenInOngoing": false,
+      "allowedFields": [
+        "body",
+        "alternativeBody",
+        "endText"
+      ],
+      "maxOccurrencesPerText": null,
+      "name": "sponsor",
+      "requiredPlayers": 1,
+      "placement": "base-form",
+      "description": {
+        "en": "Sponsor name from the task sponsorship; only in sponsored tasks.",
+        "pl": "Nazwa sponsora z danych sponsoringu zadania; tylko w zadaniach sponsorowanych."
+      },
+      "example": {
+        "en": "Sponsor: {sponsor}.",
+        "pl": "Sponsor: {sponsor}."
+      }
+    }
+  ]
+}
