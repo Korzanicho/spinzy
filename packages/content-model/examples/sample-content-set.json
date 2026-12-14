@@ -523,7 +523,7 @@
       "intensity": "standard",
       "isAdultOnly": false,
       "referencesDrinking": false,
-      "minimumPlayers": 3,
+      "minimumPlayers": 4,
       "sourceLanguage": "pl",
       "localizations": {
         "pl": {

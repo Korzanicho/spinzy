@@ -42,20 +42,24 @@ tabeli, z nawiasami klamrowymi. Walidator pilnuje, by:
 - `{sponsor}` występował tylko w zadaniach sponsorowanych;
 - w tekście był najwyżej jeden `{timer:N}`, nigdy w `endText` i nigdy w zadaniach trwałych;
 - każda lokalizacja zadania używała tego samego zestawu tagów;
-- minimalna liczba graczy wynikała z użytych tagów.
+- `{losowy_gracz_2}` występował tylko wtedy, gdy tekst tej samej lokalizacji używa też
+  `{losowy_gracz}`;
+- minimalna liczba graczy wynikała z użytych tagów: każdy tag osoby (kolumna „Osoba”) wskazuje
+  inną osobę, więc zadanie wymaga tylu graczy, ile różnych tagów osób występuje łącznie
+  w `body`, `alternativeBody` i `endText` jednej lokalizacji, i nigdy mniej niż 2.
 
 <!-- generated:tags -->
-| Tag | Parametr | Min. graczy | Odbiorcy | Pozycja | Ograniczenia | Znaczenie | Przykład |
+| Tag | Parametr | Osoba | Odbiorcy | Pozycja | Ograniczenia | Znaczenie | Przykład |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `{gracz}` | — | 1 | `single` | `base-form` | — | Imię osoby, której jest tura. | `{gracz}, opowiedz dowcip.` |
-| `{losowy_gracz}` | — | 2 | `single`, `everyone` | `base-form` | — | Imię losowej innej osoby z ekipy. | `{gracz}, wybierz piosenkę. Partner do duetu: {losowy_gracz}.` |
-| `{losowy_gracz_2}` | — | 3 | `single`, `everyone` | `base-form` | — | Imię drugiej losowej osoby, innej niż {losowy_gracz}. | `Pojedynek: {losowy_gracz} kontra {losowy_gracz_2}.` |
-| `{nastepny_gracz}` | — | 2 | `single`, `everyone` | `base-form` | — | Imię osoby, która ma następną turę. | `Sędzia tej rundy: {nastepny_gracz}.` |
-| `{wszyscy}` | — | 1 | `single`, `everyone` | `base-form` | — | Cała ekipa (wstawiane jako nazwa grupy, np. „Wszyscy”). | `{wszyscy}: na zdrowie!` |
-| `{timer:N}` | liczba całkowita 5–300 s | 1 | `single`, `everyone` | `standalone` | tylko w `body`, `alternativeBody`; najwyżej 1 w tekście; nie w zadaniach trwałych | Odliczanie podanej liczby sekund; czyni zadanie zadaniem na czas. | `Wymień dziesięć marek aut. {timer:30}` |
-| `{liczba_graczy}` | — | 1 | `single`, `everyone` | `agreement-neutral-number` | — | Liczba osób w grze. | `Liczba graczy: {liczba_graczy}.` |
-| `{numer_rundy}` | — | 1 | `single`, `everyone` | `agreement-neutral-number` | — | Numer bieżącej rundy. | `Runda {numer_rundy}: zamiana miejsc.` |
-| `{sponsor}` | — | 1 | `single`, `everyone` | `base-form` | tylko w zadaniach sponsorowanych | Nazwa sponsora z danych sponsoringu zadania; tylko w zadaniach sponsorowanych. | `Sponsor: {sponsor}.` |
+| `{gracz}` | — | tak | `single` | `base-form` | — | Imię osoby, której jest tura. | `{gracz}, opowiedz dowcip.` |
+| `{losowy_gracz}` | — | tak | `single`, `everyone` | `base-form` | — | Imię losowej innej osoby z ekipy. | `{gracz}, wybierz piosenkę. Partner do duetu: {losowy_gracz}.` |
+| `{losowy_gracz_2}` | — | tak | `single`, `everyone` | `base-form` | — | Imię drugiej losowej osoby, innej niż {losowy_gracz}. | `Pojedynek: {losowy_gracz} kontra {losowy_gracz_2}.` |
+| `{nastepny_gracz}` | — | tak | `single`, `everyone` | `base-form` | — | Imię osoby, która ma następną turę. | `Sędzia tej rundy: {nastepny_gracz}.` |
+| `{wszyscy}` | — | — | `single`, `everyone` | `base-form` | — | Cała ekipa (wstawiane jako nazwa grupy, np. „Wszyscy”). | `{wszyscy}: na zdrowie!` |
+| `{timer:N}` | liczba całkowita 5–300 s | — | `single`, `everyone` | `standalone` | tylko w `body`, `alternativeBody`; najwyżej 1 w tekście; nie w zadaniach trwałych | Odliczanie podanej liczby sekund; czyni zadanie zadaniem na czas. | `Wymień dziesięć marek aut. {timer:30}` |
+| `{liczba_graczy}` | — | — | `single`, `everyone` | `agreement-neutral-number` | — | Liczba osób w grze. | `Liczba graczy: {liczba_graczy}.` |
+| `{numer_rundy}` | — | — | `single`, `everyone` | `agreement-neutral-number` | — | Numer bieżącej rundy. | `Runda {numer_rundy}: zamiana miejsc.` |
+| `{sponsor}` | — | — | `single`, `everyone` | `base-form` | tylko w zadaniach sponsorowanych | Nazwa sponsora z danych sponsoringu zadania; tylko w zadaniach sponsorowanych. | `Sponsor: {sponsor}.` |
 <!-- /generated:tags -->
 
 ## Pozycje tagów

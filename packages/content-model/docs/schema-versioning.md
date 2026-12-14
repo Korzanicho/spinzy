@@ -58,6 +58,23 @@ Rule codes such as `tag.unknown` or `text.too-long` are part of the public contr
 reports depend on them, so a code is never renamed or reused for a different meaning. A new check
 gets a new code; a removed check retires its code permanently.
 
+## Pre-release corrections to 1.0
+
+Before any content set was published, schema `1.0` received three corrections while the
+template engine (feature 003) was designed. Strictly they tighten validation, which is a major
+change, but the only existing content set was the in-repo sample, updated in the same change, so
+the version stays `1.0`:
+
+- the tag catalog field `requiredPlayers` (a number) became `designatesPlayer` (a boolean): a
+  tag either names one player or not;
+- the derived minimum number of players is the number of distinct person tags across `body`,
+  `alternativeBody` and `endText` of one localization (maximum over localizations), never below
+  2, because all texts of a task share one set of chosen players;
+- new error `tag.second-random-player-without-first`: `{losowy_gracz_2}` needs `{losowy_gracz}`
+  in a text of the same localization.
+
+After the first publication such changes require a major version.
+
 ## Generated artifact names
 
 Generated files carry the major version in their names:

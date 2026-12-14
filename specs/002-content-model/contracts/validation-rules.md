@@ -70,6 +70,7 @@ Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 | `tag.not-allowed-in-field` | E | Any tag in `title`; `{timer}` in `endText`. | FR-021, FR-027 |
 | `tag.sponsor-outside-sponsored-task` | E | `{sponsor}` in a task without `sponsorship`. | FR-016 |
 | `tag.localization-mismatch` | E | Set of tags (with parameters) in `body` or in `endText` differs between localizations of one task. | FR-014, FR-026 |
+| `tag.second-random-player-without-first` | E | A localization uses `{losowy_gracz_2}` in `body`, `alternativeBody` or `endText` but `{losowy_gracz}` in none of them; reported at the first `{losowy_gracz_2}` (`expected` = `losowy_gracz`). Added by 003 (research R4). | 003 FR-012 |
 
 ## Timer
 
@@ -98,7 +99,7 @@ Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 
 | Rule code | Sev | Triggered when | Req |
 |-----------|-----|----------------|-----|
-| `task.minimum-players-below-derived` | E | Explicit `minimumPlayers` < derived minimum (`expected` = derived). | FR-019 |
+| `task.minimum-players-below-derived` | E | Explicit `minimumPlayers` < derived minimum (`expected` = derived). Derived minimum (since 003, research R4) = max(2, max over localizations of the number of distinct person tags — `{gracz}`, `{losowy_gracz}`, `{losowy_gracz_2}`, `{nastepny_gracz}` — across `body`, `alternativeBody` and `endText`). | FR-019 |
 | `pack.availability-window-order` | E | `startsAt ≥ endsAt`. | FR-009 |
 | `pack.without-categories` | W | Non-retired pack with no non-retired category. | edge case |
 | `category.without-tasks` | W | Non-retired category with no non-retired task. | edge case |

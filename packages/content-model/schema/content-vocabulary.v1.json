@@ -142,8 +142,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": true,
       "name": "gracz",
-      "requiredPlayers": 1,
       "placement": "base-form",
       "description": {
         "en": "Name of the player whose turn it is.",
@@ -168,8 +168,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": true,
       "name": "losowy_gracz",
-      "requiredPlayers": 2,
       "placement": "base-form",
       "description": {
         "en": "Name of a random other player.",
@@ -194,8 +194,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": true,
       "name": "losowy_gracz_2",
-      "requiredPlayers": 3,
       "placement": "base-form",
       "description": {
         "en": "Name of a second random player, different from {losowy_gracz}.",
@@ -220,8 +220,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": true,
       "name": "nastepny_gracz",
-      "requiredPlayers": 2,
       "placement": "base-form",
       "description": {
         "en": "Name of the player whose turn comes next.",
@@ -246,8 +246,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": false,
       "name": "wszyscy",
-      "requiredPlayers": 1,
       "placement": "base-form",
       "description": {
         "en": "The whole group (rendered as a group label, e.g. \"Everyone\").",
@@ -276,8 +276,8 @@
         "alternativeBody"
       ],
       "maxOccurrencesPerText": 1,
+      "designatesPlayer": false,
       "name": "timer",
-      "requiredPlayers": 1,
       "placement": "standalone",
       "description": {
         "en": "Countdown timer with the given number of seconds; makes the task timed.",
@@ -302,8 +302,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": false,
       "name": "liczba_graczy",
-      "requiredPlayers": 1,
       "placement": "agreement-neutral-number",
       "description": {
         "en": "Number of players in the game.",
@@ -328,8 +328,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": false,
       "name": "numer_rundy",
-      "requiredPlayers": 1,
       "placement": "agreement-neutral-number",
       "description": {
         "en": "Number of the current round.",
@@ -354,8 +354,8 @@
         "endText"
       ],
       "maxOccurrencesPerText": null,
+      "designatesPlayer": false,
       "name": "sponsor",
-      "requiredPlayers": 1,
       "placement": "base-form",
       "description": {
         "en": "Sponsor name from the task sponsorship; only in sponsored tasks.",

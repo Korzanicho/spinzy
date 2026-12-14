@@ -193,6 +193,14 @@
       "validFixture": "tests/fixtures/valid/tag-boundaries.content-set.json"
     },
     {
+      "fixture": "tag.second-random-player-without-first.content-set.json",
+      "ruleCode": "tag.second-random-player-without-first",
+      "severity": "error",
+      "fieldPath": "/tasks/0/localizations/pl/body",
+      "mode": "authoring",
+      "validFixture": "examples/sample-content-set.json"
+    },
+    {
       "fixture": "timer.multiple.content-set.json",
       "ruleCode": "timer.multiple",
       "severity": "error",

@@ -20,6 +20,18 @@ i odmiana”); `docs/sdd-roadmap.md` etap 003; `specs/002-content-model/spec.md`
 FR-025–FR-028 — katalog tagów, pozycje bez odmiany, minimalna liczba graczy);
 `.specify/memory/constitution.md` zasady I, II, III, V, VII, VIII.
 
+## Clarifications
+
+### Session 2026-12-14
+
+- Q: Czy szablon może zawierać `{losowy_gracz_2}` bez `{losowy_gracz}`, i ilu graczy wtedy
+  wymaga? → A: Nie — `{losowy_gracz_2}` wymaga `{losowy_gracz}` w tym samym zadaniu
+  (w danej lokalizacji: treść, tekst alternatywny, zakończenie; inaczej problem
+  walidacji); minimalna liczba graczy = liczba różnych tagów osób w zadaniu.
+- Q: Jak silnik ma rozpoznawać „początek zdania” dla wielkiej litery w `{wszyscy}`? → A:
+  Początek tekstu (po ewentualnych białych znakach) lub pozycja po `.`, `!`, `?` i co
+  najmniej jednym białym znaku.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Karta z treścią, w której tagi zamieniono na imiona graczy (Priority: P1)
@@ -80,7 +92,8 @@ podany szablon i kontekst dają oczekiwany tekst oraz oczekiwane informacje doda
    rozwiązana, **Then** w miejscu tagu pojawia się słowo „wszyscy” z danych języka polskiego
    z wielką literą na początku zdania („Wszyscy piją za gospodarza”); dla angielskiego —
    odpowiednie słowo z danych angielskich („Everyone …”).
-2. **Given** zadanie z timerem i szablon „{gracz}, komplementuj {losowy_gracz}. {timer:30}”,
+2. **Given** zadanie z timerem i szablon „{gracz} i {losowy_gracz}: komplementujcie się
+   nawzajem. {timer:30}”,
    **When** treść zostaje rozwiązana, **Then** tag timera zostaje zastąpiony zlokalizowaną
    etykietą czasu z danych języka (np. „30 s”), a wynik zawiera osobną informację „timer:
    30 sekund”, którą gra wykorzystuje do odliczania.
@@ -103,7 +116,7 @@ uszkodzony tag), silnik nigdy nie pokazuje graczom surowych nawiasów ani tej sa
 dwa razy — zwraca jednoznaczną informację „nie da się rozwiązać” z powodem, dzięki czemu
 gra może pominąć zadanie, a autor treści wie, co poprawić.
 
-**Why this priority**: Jedna karta z „{losowy_gracz_2}” lub „Ania, komplementuj Anię” psuje
+**Why this priority**: Jedna karta z „{losowy_gracz_2}” lub „Ania i Ania: zamieńcie się miejscami” psuje
 zaufanie do aplikacji. Etap 005 potrzebuje jasnej odpowiedzi, czy zadanie jest grywalne
 dla danej ekipy.
 
@@ -113,7 +126,7 @@ z kodem powodu i nie zwraca żadnego tekstu do wyświetlenia.
 
 **Acceptance Scenarios**:
 
-1. **Given** 2 graczy i szablon z `{gracz}` i `{losowy_gracz_2}`, **When** sprawdzana jest
+1. **Given** 2 graczy i szablon z `{gracz}`, `{losowy_gracz}` i `{losowy_gracz_2}`, **When** sprawdzana jest
    grywalność, **Then** silnik odpowiada „wymaga co najmniej 3 graczy” bez losowania.
 2. **Given** szablon z nieznanym tagiem `{gracz_x}`, **When** treść zostaje rozwiązana,
    **Then** wynik jest negatywny z powodem „nieznany tag”, nazwą tagu, jego pozycją
@@ -130,7 +143,7 @@ z kodem powodu i nie zwraca żadnego tekstu do wyświetlenia.
 
 ### User Story 4 - Spójne osoby w treści, tekście alternatywnym i zakończeniu zadania trwałego (Priority: P2)
 
-Zadanie trwałe „{gracz}, od teraz przed napiciem pomachaj do {losowy_gracz}” po kilku
+Zadanie trwałe „{gracz}, od teraz przed napiciem machasz osobie: {losowy_gracz}” po kilku
 rundach kończy się kartą „{gracz}, nie musisz już machać”. Osoby w tekście zakończenia
 (i w tekście alternatywnym dla trybu kar alternatywnych) muszą być tymi samymi osobami,
 które wskazała treść główna.
@@ -188,6 +201,11 @@ wynik identyczny jak w aplikacji.
 - 2 graczy i szablon z `{gracz}` i `{nastepny_gracz}`: dozwolone — następny gracz jest
   drugą osobą. 2 graczy i szablon z `{gracz}`, `{nastepny_gracz}` i `{losowy_gracz}`:
   za mało graczy (wymagane 3).
+- `{losowy_gracz_2}` bez `{losowy_gracz}` w żadnym tekście tej samej lokalizacji zadania
+  (treść, tekst alternatywny, zakończenie): problem walidacji „niespójny zestaw tagów”
+  z nazwą brakującego tagu. Przy rozwiązaniu pojedynczego tekstu bez przypisania
+  `{losowy_gracz}`: wynik negatywny; tekst zakończenia z samym `{losowy_gracz_2}` jest
+  poprawny, gdy przypisanie z treści głównej zawiera `{losowy_gracz}` (FR-009).
 - `{losowy_gracz}` z `{nastepny_gracz}` w jednym szablonie: osoba losowa jest wybierana
   spośród graczy innych niż `{gracz}` i `{nastepny_gracz}`.
 - Zadanie „dla wszystkich” (bez wylosowanego gracza) z tagiem `{nastepny_gracz}` lub
@@ -203,7 +221,8 @@ wynik identyczny jak w aplikacji.
 - Imiona zduplikowane (dwóch „Kubów”): silnik rozróżnia graczy po tożsamości, nie po
   imieniu — dwie różne osoby o tym samym imieniu mogą pojawić się w jednej karcie.
 - Imiona z emoji, znakami diakrytycznymi lub pismem od prawej do lewej: wstawiane bez zmian.
-- Tag `{wszyscy}` na początku zdania: pierwsza litera wstawionego słowa jest wielka, jeśli
+- Tag `{wszyscy}` na początku zdania (początek tekstu lub po `.`/`!`/`?` i białym znaku,
+  FR-006): pierwsza litera wstawionego słowa jest wielka, jeśli
   język ma rozróżnienie wielkości liter; w środku zdania — forma z danych bez zmian.
 - Tag `{timer:N}` z N spoza zakresu 5–300 lub więcej niż jeden tag timera: wynik negatywny
   (spójnie z 002, FR-014).
@@ -212,8 +231,11 @@ wynik identyczny jak w aplikacji.
 - Szablon bez żadnych tagów: wynik równy szablonowi.
 - Nawiasy klamrowe niebędące tagiem (np. pojedynczy „{” w tekście): traktowane jako błędna
   składnia tagu — treść nie może zawierać nawiasów klamrowych poza tagami (spójnie z 002).
-- Numer rundy 0 lub ujemny, liczba graczy niezgodna z listą: wynik negatywny
-  „nieprawidłowy kontekst gry”.
+- Numer rundy 0, ujemny lub niecałkowity: wynik negatywny „nieprawidłowy kontekst gry”.
+  Liczba graczy nie jest osobną daną wejściową — zawsze wynosi długość listy graczy,
+  więc nie może być z nią niezgodna.
+- Dane języka dla tagów innego języka niż język treści (np. treść polska, dane angielskie):
+  wynik negatywny „brak danych językowych” — silnik nie wstawia słów z innego języka.
 
 ## Requirements *(mandatory)*
 
@@ -240,7 +262,10 @@ wynik identyczny jak w aplikacji.
   różne osoby; wielokrotne wystąpienie tego samego tagu wskazuje tę samą osobę.
 - **FR-006**: `{wszyscy}` MUSI być zastąpiony słowem „wszyscy” pobranym z danych języka
   treści (forma podstawowa, zgodnie z 002, FR-028); na początku zdania z wielką pierwszą
-  literą, jeśli język rozróżnia wielkość liter.
+  literą, jeśli język rozróżnia wielkość liter. Początek zdania to początek tekstu (po
+  ewentualnych białych znakach) lub pozycja po `.`, `!` albo `?` i co najmniej jednym
+  białym znaku; w każdym innym miejscu (np. po `:`, `…` bez spacji, nowej linii bez
+  poprzedzającego `.`/`!`/`?`) słowo jest wstawiane w formie z danych bez zmian.
 - **FR-007**: `{timer:N}` MUSI być zastąpiony zlokalizowaną etykietą czasu z danych języka
   (np. „30 s”), a wynik MUSI zawierać czas timera N w sekundach jako osobną informację dla
   gry.
@@ -261,13 +286,16 @@ wynik identyczny jak w aplikacji.
 - **FR-012**: Silnik MUSI udostępniać sprawdzenie, czy zadanie jest grywalne dla danej
   liczby graczy i adresata, bez losowania; minimalna liczba graczy MUSI być równa wartości
   wyliczanej w 002 (FR-019) z tych samych reguł katalogu tagów (jedno źródło reguł).
-  Minimalna liczba graczy to liczba różnych tagów osób w szablonie (nie mniej niż minimum
-  gry). Ta reguła zastępuje obecne wyliczanie w pakiecie 002 (maksimum z wymaganej liczby
+  Minimalna liczba graczy to liczba różnych tagów osób we wszystkich tekstach zadania
+  (treść, tekst alternatywny, zakończenie), maksimum po lokalizacjach, nie mniej niż
+  minimum gry. Ta reguła zastępuje obecne wyliczanie w pakiecie 002 (maksimum z wymaganej liczby
   graczy pojedynczego tagu), aby walidator i silnik pozostały zgodne — np. `{gracz}`,
-  `{nastepny_gracz}` i `{losowy_gracz}` razem wymagają 3 graczy.
+  `{nastepny_gracz}` i `{losowy_gracz}` razem wymagają 3 graczy. `{losowy_gracz_2}` jest
+  dozwolony wyłącznie razem z `{losowy_gracz}` w tym samym zadaniu (w danej lokalizacji),
+  więc reguła liczby różnych tagów osób nie wymaga osobnego minimum dla pojedynczego tagu.
 - **FR-013**: Gdy rozwiązanie jest niemożliwe, silnik MUSI zwrócić wynik negatywny z kodem
   powodu z zamkniętej listy (co najmniej: za mało graczy, nieznany tag, błędna składnia
-  tagu, tag niedozwolony w kontekście, brak danych dla tagu, brak danych językowych,
+  tagu, tag niedozwolony w kontekście, niespójny zestaw tagów, brak danych dla tagu, brak danych językowych,
   nieprawidłowy kontekst gry, osoba z przypisania nie uczestniczy w grze), szczegółami
   (nazwa tagu, pozycja w tekście, wymagana liczba graczy, dozwolone tagi) i komunikatem
   zrozumiałym dla człowieka i agenta AI.
@@ -279,7 +307,8 @@ wynik identyczny jak w aplikacji.
 
 - **FR-015**: Silnik MUSI udostępniać walidację szablonu bez danych gry, zwracającą
   wszystkie problemy naraz: nieznane tagi, błędną składnię (z pozycją), tagi niedozwolone
-  dla adresata i typu zadania oraz tag timera spoza zakresu lub zduplikowany.
+  dla adresata i typu zadania, `{losowy_gracz_2}` bez `{losowy_gracz}` oraz tag timera
+  spoza zakresu lub zduplikowany.
 - **FR-016**: Rozpoznawanie tagów (składnia, katalog, parametry, dozwolone konteksty)
   MUSI pochodzić z jednego źródła współdzielonego z walidatorem treści z etapu 002 —
   walidator i silnik NIE MOGĄ dawać sprzecznych ocen tego samego szablonu.
@@ -302,12 +331,13 @@ wynik identyczny jak w aplikacji.
 
 ### Key Entities
 
-- **Szablon (Template)**: tekst treści zadania z tagami, wraz z językiem i kontekstem
+- **Szablon (Template)**: tekst treści zadania z tagami, wraz z kodem języka treści i kontekstem
   zadania (adresat, typ, nazwa sponsora); pochodzi z modelu treści 002.
 - **Kontekst gry (Game context)**: lista graczy w kolejności (tożsamość, imię), wylosowany
   gracz lub gracz z bieżącą turą, numer rundy.
-- **Dane języka dla tagów (Tag language data)**: per język — słowo dla `{wszyscy}`, format
-  etykiety czasu, informacja o rozróżnianiu wielkości liter.
+- **Dane języka dla tagów (Tag language data)**: per język — kod języka, słowo dla
+  `{wszyscy}`, format etykiety czasu; rozróżnianie wielkości liter wynika z reguł
+  wielkości liter dla kodu języka (nie jest osobnym polem).
 - **Przypisanie osób (Person binding)**: odwzorowanie tagów osób na tożsamości graczy,
   zwracane z rozwiązania i przekazywane do kolejnych rozwiązań tego samego zadania.
 - **Wynik rozwiązania (Resolution result)**: pozytywny — tekst, przypisanie osób, opcjonalny
@@ -350,7 +380,8 @@ wynik identyczny jak w aplikacji.
   w zadaniu dla wszystkich) w kolejności listy graczy; sposób wyznaczania tury należy do
   etapu 005.
 - Wszystkie tagi osób w jednym szablonie wskazują różne osoby; minimalna liczba graczy
-  wynika z liczby różnych tagów osób (spójnie z 002: `{losowy_gracz_2}` → 3).
+  wynika z liczby różnych tagów osób w zadaniu (np. `{gracz}` + `{losowy_gracz}` +
+  `{losowy_gracz_2}` → 3; reguła wspólna z 002 po zmianie z FR-012).
 - Losowość jest wstrzykiwana z zewnątrz (dla powtarzalności testów i podglądu); unikanie
   powtórzeń między kolejnymi kartami i sprawiedliwość koła należą do etapu 005.
 - Odmiana imion i form rodzajowych jest poza zakresem (ustalenie §6, 002 FR-028); silnik

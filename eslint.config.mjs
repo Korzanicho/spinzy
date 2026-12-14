@@ -8,7 +8,12 @@ import typescriptEslint from 'typescript-eslint';
 
 const APP_SOURCE_FILES = ['apps/mobile/app/**/*.{ts,tsx}', 'apps/mobile/src/**/*.{ts,tsx}'];
 const UI_COMPONENT_FILES = ['apps/mobile/app/**/*.tsx', 'apps/mobile/src/**/*.tsx'];
-const OFFLINE_SOURCE_FILES = [...APP_SOURCE_FILES, 'packages/content-model/src/**/*.ts'];
+const TEMPLATE_ENGINE_SOURCE_FILES = ['packages/template-engine/src/**/*.ts'];
+const OFFLINE_SOURCE_FILES = [
+  ...APP_SOURCE_FILES,
+  'packages/content-model/src/**/*.ts',
+  ...TEMPLATE_ENGINE_SOURCE_FILES,
+];
 
 const NETWORK_API_MESSAGE =
   'Spinzy works fully offline (constitution IV, FR-029) — network APIs are not allowed.';
@@ -140,6 +145,10 @@ export default typescriptEslint.config(
         },
       ],
     },
+  },
+  {
+    files: TEMPLATE_ENGINE_SOURCE_FILES,
+    rules: { 'no-console': 'error' },
   },
   {
     files: UI_COMPONENT_FILES,

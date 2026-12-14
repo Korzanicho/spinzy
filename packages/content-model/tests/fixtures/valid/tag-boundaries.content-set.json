@@ -145,6 +145,48 @@
           }
         }
       }
+    },
+    {
+      "id": "wave-handover",
+      "revision": 1,
+      "origin": {
+        "kind": "human"
+      },
+      "status": "published",
+      "categoryId": "basics",
+      "audience": "single",
+      "intensity": "mild",
+      "isAdultOnly": false,
+      "referencesDrinking": false,
+      "sourceLanguage": "pl",
+      "ongoing": {
+        "endCondition": {
+          "kind": "spin-count",
+          "minSpins": 3,
+          "maxSpins": 6
+        }
+      },
+      "localizations": {
+        "pl": {
+          "title": "Przekazanie",
+          "body": "{gracz}, od teraz machasz osobie: {losowy_gracz}.",
+          "endText": "Koniec machania. Teraz macha {losowy_gracz_2}.",
+          "provenance": {
+            "kind": "original",
+            "verification": "human-verified"
+          }
+        },
+        "en": {
+          "title": "Handover",
+          "body": "{gracz}, from now on you wave to {losowy_gracz}.",
+          "endText": "No more waving. Now {losowy_gracz_2} waves.",
+          "provenance": {
+            "kind": "human-translation",
+            "sourceLanguage": "pl",
+            "verification": "human-verified"
+          }
+        }
+      }
     }
   ]
 }

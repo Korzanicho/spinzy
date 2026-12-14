@@ -3,6 +3,17 @@ export * from './vocabulary/contentLimits.ts';
 export * from './vocabulary/tagCatalog.ts';
 export * from './schemaVersion.ts';
 export * from './templateTags/parseTemplateTags.ts';
+export {
+  findTemplateTagIssues,
+  type TemplateContext,
+  type TemplateIssueCode,
+  type TemplateTagIssue,
+} from './templateTags/findTemplateTagIssues.ts';
+export {
+  findSecondRandomPlayerIssue,
+  type LocatedTemplateTagIssue,
+} from './templateTags/findSecondRandomPlayerIssue.ts';
+export { countDistinctPlayerTags } from './templateTags/countDistinctPlayerTags.ts';
 export { countVisibleCharacters, isBlankText } from './validation/countVisibleCharacters.ts';
 export {
   categoryLocalizationSchema,
