@@ -18,7 +18,7 @@ function formatValidationReportAsText(report: ValidationReport): string;
 
 function computeLanguageCompleteness(contentSet: ContentSet): LanguageCompleteness[];
 
-function describeTask(task: Task, category: Category): TaskDescription;
+function describeTask(task: Task, category: Category, pack: Pack): TaskDescription;
 
 function parseTemplateTags(text: string): TemplateTagParseResult;
 
@@ -72,6 +72,7 @@ Guarantees:
   "languageCompleteness": [
     {
       "language": "pl",
+      "nativeName": "Polski",
       "packs": { "total": 1, "localized": 1, "verified": 1, "localizedPercent": 100, "verifiedPercent": 100 },
       "categories": { "total": 2, "localized": 2, "verified": 2, "localizedPercent": 100, "verifiedPercent": 100 },
       "tasks": { "total": 10, "localized": 10, "available": 10, "verified": 8, "localizedPercent": 100, "verifiedPercent": 80 }

@@ -1,6 +1,6 @@
 # Implementation Plan: Content and localization model
 
-**Branch**: `korzanicho-002-content-model-plan` | **Date**: 2026-12-14 | **Spec**: [spec.md](./spec.md)
+**Branch**: `korzanicho-002-content-model` | **Date**: 2026-12-14 | **Spec**: [spec.md](./spec.md)
 
 **Input**: Feature specification from `specs/002-content-model/spec.md`
 
@@ -35,7 +35,7 @@ built-in `Intl.Segmenter` (R8, R9).
 
 **Project Type**: library + CLI (workspace package in the existing npm-workspaces monorepo)
 
-**Performance Goals**: 5 000 tasks × 3 languages validated in < 5 s (SC-006); single pass, `Map` indexes (R18)
+**Performance Goals**: 5 000 tasks × 3 languages validated in < 5 s on GitHub Actions `ubuntu-latest` and developer machines (SC-006, validator call only); single pass, `Map` indexes (R18)
 
 **Constraints**: Offline, no network APIs (lint ban, FR-034). Deterministic, byte-identical reports (SC-005). Non-interactive CLI with exit codes 0/1/2. English messages. No hand-copied lists in documentation (FR-038).
 
@@ -51,7 +51,7 @@ built-in `Intl.Segmenter` (R8, R9).
 | II. Simplicity / DRY / YAGNI | One runtime dependency (zod). The Zod schema is the single source, and JSON Schema, vocabulary and guide tables are generated from it. `node:test` + type stripping instead of Jest/build tooling. No Ajv, no database, no server. Revision history, publishing and the panel are deferred (014/017). | ✅ |
 | III. Test-First | TDD per rule: each invalid fixture with its expected code and path is written before the rule. A meta-test enforces 100 % rule coverage (SC-002, SC-008). Parity, third-language, freshness and performance tests map to the SCs. | ✅ |
 | IV. Offline-first / no account | Pure local validation. ESLint network-API ban extended to the package. No telemetry. | ✅ |
-| V. Language as data | Languages are declared in the content set. Forbidden-word lists are JSON per language. A third language needs data only (SC-004 test). All texts are per-language localizations, and there are no language-specific branches in rules. | ✅ |
+| V. Language as data | Languages are declared in the content set. Forbidden-word lists live in one data file keyed by language (`data/public-layer-forbidden-words.json`, outside `src/`); a missing list is only a warning. A third language needs data only (SC-004 test). All texts are per-language localizations, and there are no language-specific branches in rules. Correct tag inflection: v1 has no inflection tags (FR-028, owner decision §6), so every tag carries a catalog `placement` (`base-form` for name/group tags incl. `{wszyscy}` and `{sponsor}`, `agreement-neutral-number` for `{liczba_graczy}`/`{numer_rundy}`, `standalone` for `{timer:N}`); the guides give allowed and forbidden examples per placement (T068/T069, tested by T065), the sample follows them (T071) and the SC-007 agent check reviews tag positions (T081). | ✅ |
 | VI. Neutral public layer | `public-layer.forbidden-word` checks pack/category names and descriptions (whole word). `referencesDrinking` plus `alternativeBody` keep drinking content out of the public layer. Sponsored tasks are explicitly marked with `sponsorship` and `{sponsor}` is restricted to them (FR-016). | ✅ |
 | VII. Privacy and accessibility | The content format holds no player data. Player names exist only as tags. The guide mandates gender-neutral wording toward players (SC-007). Length limits keep cards readable at large font sizes. | ✅ |
 | VIII. AI agent autonomy | Non-interactive CLI with JSON output and exit codes. Rule codes and messages are actionable without reading the schema (SC-003). Origin, provenance, verification status and revisions support automatic publication gates (FR-029/030). The guide is ready to become an MCP resource (017). Agent checks are in quickstart §8. | ✅ |
@@ -80,6 +80,7 @@ specs/002-content-model/
 │   ├── validation-rules.md         # Rule catalog (code, severity, trigger, requirement)
 │   └── validator-interfaces.md     # Library API, report JSON, CLI, generator
 ├── checklists/requirements.md
+├── evidence.md                     # Agent checks SC-003/SC-007 (written in T081)
 └── tasks.md                        # Phase 2 (/speckit-tasks — not created here)
 ```
 
@@ -96,7 +97,7 @@ packages/content-model/
 │   │   ├── contentLimits.ts
 │   │   ├── closedLists.ts          # access plans, intensities, icons, accents, statuses…
 │   │   ├── tagCatalog.ts
-│   │   └── publicLayerForbiddenWords/{pl,en}.json
+│   │   └── publicLayerForbiddenWords.ts  # generic loader for data/public-layer-forbidden-words.json
 │   ├── contentSet/
 │   │   ├── contentSetSchema.ts     # Zod 4 schema (source of truth)
 │   │   └── contentSetTypes.ts      # z.infer types
@@ -112,6 +113,7 @@ packages/content-model/
 │   ├── completeness/computeLanguageCompleteness.ts
 │   ├── reporting/formatValidationReportAsText.ts
 │   └── cli/validateContentSetCommand.ts
+├── data/public-layer-forbidden-words.json  # { "<lang>": [words…] }, data only
 ├── scripts/generateContentArtifacts.ts
 ├── schema/                         # generated, committed
 │   ├── content-set.v1.schema.json

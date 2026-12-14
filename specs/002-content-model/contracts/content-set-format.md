@@ -102,12 +102,12 @@ explanatory error. Published rules live in `packages/content-model/docs/schema-v
       "localizations": {
         "pl": {
           "title": "Komplementy",
-          "body": "{gracz}, komplementuj {losowy_gracz} przez {timer:30} sekund.",
+          "body": "{gracz}, powiedz trzy komplementy. Adresat: {losowy_gracz}. {timer:30}",
           "provenance": { "kind": "original", "verification": "auto-verified" }
         },
         "en": {
           "title": "Compliments",
-          "body": "{gracz}, compliment {losowy_gracz} for {timer:30} seconds.",
+          "body": "{gracz}, give three compliments. Recipient: {losowy_gracz}. {timer:30}",
           "provenance": {
             "kind": "human-translation",
             "sourceLanguage": "pl",
@@ -134,8 +134,8 @@ Fragments omit common fields for brevity; complete documents live in
   "localizations": {
     "pl": {
       "title": "Machanie",
-      "body": "{gracz}, od teraz przed napiciem się trzeba pomachać do {losowy_gracz}.",
-      "alternativeBody": "{gracz}, od teraz przed każdą swoją turą trzeba pomachać do {losowy_gracz}.",
+      "body": "{gracz}, od teraz przed napiciem się trzeba komuś pomachać. Cel machania: {losowy_gracz}.",
+      "alternativeBody": "{gracz}, od teraz przed każdą swoją turą trzeba komuś pomachać. Cel machania: {losowy_gracz}.",
       "endText": "{gracz}, koniec machania!",
       "provenance": { "kind": "original", "verification": "auto-verified" }
     }
@@ -152,8 +152,8 @@ Fragments omit common fields for brevity; complete documents live in
   "localizations": {
     "en": {
       "title": "Crew rule",
-      "body": "{wszyscy}: for the next while, {sponsor} picks the theme of every toast.",
-      "endText": "The {sponsor} rule is over.",
+      "body": "{wszyscy}: for the next while, every toast has a theme. Theme picked by: {sponsor}.",
+      "endText": "The toast-theme rule is over. Sponsor: {sponsor}.",
       "provenance": { "kind": "original", "verification": "auto-verified" }
     }
   }

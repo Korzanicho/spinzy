@@ -118,19 +118,19 @@ excluded by FR-028.
 
 **Decision**: The catalog (single source, `tagCatalog.ts`) defines for each tag: parameters,
 description (EN + PL for the guide), **players it requires**, allowed **audiences**, allowed
-**task traits** and allowed **text fields**.
+**task traits**, allowed **text fields** and **placement** (FR-028).
 
-| Tag | Parameter | Required players | Allowed audiences | Other constraints |
-|-----|-----------|------------------|-------------------|-------------------|
-| `{gracz}` | — | 1 | `single` | — |
-| `{losowy_gracz}` | — | 2 | `single`, `everyone` | — |
-| `{losowy_gracz_2}` | — | 3 | `single`, `everyone` | — |
-| `{nastepny_gracz}` | — | 2 | `single`, `everyone` | — |
-| `{wszyscy}` | — | 1 | `single`, `everyone` | — |
-| `{timer:N}` | integer seconds 5–300 | 1 | `single`, `everyone` | not in ongoing tasks; only in `body`/`alternativeBody`, never in `endText`; at most one per text |
-| `{liczba_graczy}` | — | 1 | `single`, `everyone` | — |
-| `{numer_rundy}` | — | 1 | `single`, `everyone` | — |
-| `{sponsor}` | — | 1 | `single`, `everyone` | only in sponsored tasks |
+| Tag | Parameter | Required players | Allowed audiences | Placement | Other constraints |
+|-----|-----------|------------------|-------------------|-----------|-------------------|
+| `{gracz}` | — | 1 | `single` | `base-form` | — |
+| `{losowy_gracz}` | — | 2 | `single`, `everyone` | `base-form` | — |
+| `{losowy_gracz_2}` | — | 3 | `single`, `everyone` | `base-form` | — |
+| `{nastepny_gracz}` | — | 2 | `single`, `everyone` | `base-form` | — |
+| `{wszyscy}` | — | 1 | `single`, `everyone` | `base-form` | — |
+| `{timer:N}` | integer seconds 5–300 | 1 | `single`, `everyone` | `standalone` | not in ongoing tasks; only in `body`/`alternativeBody`, never in `endText`; at most one per text |
+| `{liczba_graczy}` | — | 1 | `single`, `everyone` | `agreement-neutral-number` | — |
+| `{numer_rundy}` | — | 1 | `single`, `everyone` | `agreement-neutral-number` | — |
+| `{sponsor}` | — | 1 | `single`, `everyone` | `base-form` | only in sponsored tasks |
 
 Game minimum is **2 players** (`GAME_MINIMUM_PLAYERS`, app 001 / prototype), so the derived
 minimum for a task is `max(2, required players of every tag in all its texts)`
@@ -142,6 +142,14 @@ sponsored ones; everything else is allowed. Keeping context rules in the catalog
 means the validator, the guide tables and the generated vocabulary file share one source
 (FR-025, FR-038).
 
+**Placement (constitution V)**: v1 has no inflection tags, so every tag is restricted to
+positions where its inserted text needs no inflection or agreement. `placement` is catalog
+data rendered into the guide's tag table; each value has guide examples (allowed and
+forbidden) in every guide language. It is not validated mechanically: detecting a
+grammatical position would need per-language grammar rules, which the constitution's
+"language as data" principle and YAGNI exclude. The sample review (T071) and the SC-007
+agent check enforce it.
+
 ## R7. Task traits — explicit vs derived
 
 **Decision**:
@@ -149,7 +157,7 @@ means the validator, the guide tables and the generated vocabulary file share on
   `sponsorship`); their presence is the flag and they carry the required parameters
   (end condition, sponsor name). This makes impossible states unrepresentable.
 - **Timed** is **derived** from the `{timer:N}` tag (FR-014: the tag must exist and is the
-  single place where the duration lives). The library exposes `describeTask(task)` →
+  single place where the duration lives). The library exposes `describeTask(task, category, pack)` →
   `{ audience, isTimed, timerSeconds, isOngoing, isSponsored, minimumPlayers, … }` so
   consumers never parse text to filter tasks.
 - **Minimum players** — derived; an optional explicit `minimumPlayers` may only raise it
@@ -180,9 +188,12 @@ single function to swap.
 
 ## R9. Forbidden public-layer words (FR-011)
 
-**Decision**: One JSON file per language in
-`packages/content-model/src/vocabulary/publicLayerForbiddenWords/<code>.json`
-(`{ "language": "pl", "words": [...] }`, all inflected forms listed explicitly).
+**Decision**: One data file for all languages,
+`packages/content-model/data/public-layer-forbidden-words.json`
+(`{ "pl": [...], "en": [...] }` keyed by language code, all inflected forms listed
+explicitly), outside `src/` and loaded generically by
+`src/vocabulary/publicLayerForbiddenWords.ts` (no per-language code, so adding a list is a
+data-only change).
 Pack and category `name`/`description` are split into words with
 `Intl.Segmenter(<language>, { granularity: 'word' })`, lower-cased with
 `toLocaleLowerCase(<language>)`, and compared for **exact whole-word** equality.
@@ -298,4 +309,5 @@ in stage 017 unchanged.
 
 **Decision**: Single pass per element, `Map` indexes for IDs, tag parsing once per text
 (cached per localization). Budget: 5 000 tasks × 3 languages < 5 s; a test generates such a
-set in memory and asserts the time with generous headroom (< 5 s on CI).
+set in memory and asserts the time of the `validateContentSet` call only (generation
+excluded) with generous headroom (< 5 s on GitHub Actions `ubuntu-latest`).

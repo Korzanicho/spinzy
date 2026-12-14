@@ -4,8 +4,13 @@ Every rule has a stable `ruleCode` (never renamed; removed codes are never reuse
 severity and **one invalid fixture** `packages/content-model/tests/fixtures/invalid/<ruleCode>.content-set.json`
 (FR-036, SC-002). The valid side of each rule is covered by
 `examples/sample-content-set.json` plus targeted valid fixtures where the sample cannot
-exercise the boundary (SC-008). A meta-test fails when a rule code in
-`src/validation/validationRuleCodes.ts` has no invalid fixture or vice versa.
+exercise the boundary (SC-008). Each manifest entry names its `validFixture` (the sample or
+a file in `tests/fixtures/valid/`) that contains the construct the rule guards (for
+`document.*`/`schema.*`/`structure.*` rules: a well-formed document at the supported
+version) and must produce **zero** issues with that rule code. A meta-test fails when a
+rule code in `src/validation/validationRuleCodes.ts` has no invalid fixture or vice versa,
+or when a `validFixture` reports its rule code. Each invalid fixture produces exactly one
+issue; rules are defined so that no single construct triggers two rules.
 
 Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 `R` = only in `release` mode.
@@ -26,7 +31,7 @@ Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 | `structure.unknown-field` | E | Key not defined by the schema outside `extensions`. | FR-004 |
 | `structure.missing-field` | E | Required key absent (incl. `sponsorName`, `machineTranslationProvider` for machine translations). | FR-009–FR-022 |
 | `structure.invalid-type` | E | Wrong JSON type. | FR-001 |
-| `structure.invalid-value` | E | Enum, pattern (IDs, language codes, extension keys), integer range (revision, spins 1–50, minutes 1–120, displayOrder, minimumPlayers) or date-time format violated; empty `languages`/`localizations`. | FR-005, FR-010, FR-015, FR-017, FR-024 |
+| `structure.invalid-value` | E | Enum, pattern (IDs, language codes, extension keys), ID length 3–64, integer range (revision, spins 1–50, minutes 1–120, displayOrder, minimumPlayers) or date-time format violated; empty `languages`/`localizations`. | FR-005, FR-010, FR-015, FR-017, FR-024 |
 
 ## Identifiers and references
 
@@ -50,10 +55,10 @@ Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 
 | Rule code | Sev | Triggered when | Req |
 |-----------|-----|----------------|-----|
-| `text.blank` | E | Name, description, title, body, alternative body, end text, sponsor name or native name empty/whitespace. | edge case |
-| `text.too-long` | E | Visible-character length > limit (`expected` = limit, `actual` = length). | FR-021 |
+| `text.blank` | E | Name, description, title, body, alternative body, end text, sponsor name, native name, `origin.source` or `machineTranslationProvider` empty/whitespace. | edge case |
+| `text.too-long` | E | Visible-character length > limit (`expected` = limit, `actual` = length); applies to every limited text incl. `origin.source` and `machineTranslationProvider`. | FR-021 |
 | `public-layer.forbidden-word` | E | Pack/category name or description contains a whole word from that language's forbidden list. | FR-011 |
-| `public-layer.word-list-missing` | W | A declared language has no forbidden-word list. | FR-011, FR-024 |
+| `public-layer.word-list-missing` | W | A declared language has no entry in `data/public-layer-forbidden-words.json` (adding one is a data-only change). | FR-011, FR-024 |
 
 ## Tags
 
@@ -72,7 +77,7 @@ Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 |-----------|-----|----------------|-----|
 | `timer.multiple` | E | More than one `{timer:N}` in one text. | FR-014 |
 | `timer.out-of-range` | E | N outside 5–300. | FR-014 |
-| `timer.in-ongoing-task` | E | `{timer:N}` in an ongoing task. | FR-013 |
+| `timer.in-ongoing-task` | E | `{timer:N}` in `body` or `alternativeBody` of an ongoing task (`{timer}` in `endText` is reported only as `tag.not-allowed-in-field`). | FR-013 |
 
 ## Ongoing tasks
 
@@ -97,7 +102,7 @@ Severity: **E** = error (blocks, exit code 1), **W** = warning (never blocks).
 | `pack.availability-window-order` | E | `startsAt ≥ endsAt`. | FR-009 |
 | `pack.without-categories` | W | Non-retired pack with no non-retired category. | edge case |
 | `category.without-tasks` | W | Non-retired category with no non-retired task. | edge case |
-| `category.no-published-tasks` | W | Published category whose tasks are none published (e.g. its only task retired). | edge case |
+| `category.no-published-tasks` | W | Published category that has at least one non-retired task but none of them published. (A published category whose only tasks are retired is reported only as `category.without-tasks`.) | edge case |
 
 ## Release mode
 

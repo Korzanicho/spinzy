@@ -8,6 +8,7 @@ import typescriptEslint from 'typescript-eslint';
 
 const APP_SOURCE_FILES = ['apps/mobile/app/**/*.{ts,tsx}', 'apps/mobile/src/**/*.{ts,tsx}'];
 const UI_COMPONENT_FILES = ['apps/mobile/app/**/*.tsx', 'apps/mobile/src/**/*.tsx'];
+const OFFLINE_SOURCE_FILES = [...APP_SOURCE_FILES, 'packages/content-model/src/**/*.ts'];
 
 const NETWORK_API_MESSAGE =
   'Spinzy works fully offline (constitution IV, FR-029) — network APIs are not allowed.';
@@ -105,7 +106,7 @@ export default typescriptEslint.config(
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
   {
-    files: APP_SOURCE_FILES,
+    files: OFFLINE_SOURCE_FILES,
     rules: {
       'no-restricted-globals': [
         'error',
@@ -126,9 +127,16 @@ export default typescriptEslint.config(
       'no-restricted-imports': [
         'error',
         {
-          paths: ['axios', 'expo-network', 'expo-updates', '@react-native-community/netinfo'].map(
-            (networkModule) => ({ name: networkModule, message: NETWORK_API_MESSAGE }),
-          ),
+          paths: [
+            'axios',
+            'expo-network',
+            'expo-updates',
+            '@react-native-community/netinfo',
+            ...['http', 'https', 'http2', 'net', 'tls', 'dgram'].flatMap((nodeModule) => [
+              nodeModule,
+              `node:${nodeModule}`,
+            ]),
+          ].map((networkModule) => ({ name: networkModule, message: NETWORK_API_MESSAGE })),
         },
       ],
     },

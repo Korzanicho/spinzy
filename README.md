@@ -21,21 +21,22 @@ No environment variables or secrets are required.
 Run every command from the repository root. They are non-interactive and exit with a non-zero
 code on failure; CI (`.github/workflows/ci.yml`) uses the same set.
 
-| Command                           | Purpose                                                                                                                                         |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm ci`                          | Install dependencies from the lockfile                                                                                                          |
-| `npm run format` / `format:check` | Prettier write / check                                                                                                                          |
-| `npm run lint`                    | ESLint, including the hardcoded-UI-text gate (`i18next/no-literal-string`) and the network-API ban                                              |
-| `npm run lint:duplication`        | `jscpd` duplication gate on `apps/mobile/app` and `apps/mobile/src`                                                                             |
-| `npm run typecheck`               | `tsc --noEmit` in every workspace                                                                                                               |
-| `npm test`                        | Jest: unit, screen flows, translation completeness, colour contrast, quality-gate fixtures                                                      |
-| `npm run verify`                  | `format:check && lint && lint:duplication && typecheck && test` — local equivalent of the `quality` job                                         |
-| `npm run web`                     | Expo dev server for web at http://localhost:8081                                                                                                |
-| `npm run web:export`              | Static web build into `apps/mobile/dist`                                                                                                        |
-| `npm run android` / `npm run ios` | Debug build and launch on an emulator / simulator                                                                                               |
-| `npm run build:android:release`   | Release `.apk` (embedded JS bundle) → `apps/mobile/build/spinzy-release.apk`; set `ANDROID_ARCHITECTURES` (e.g. `x86_64`) to build one ABI only |
-| `npm run build:ios:simulator`     | Release simulator `.app` → `apps/mobile/build/Spinzy.app`                                                                                       |
-| `npm run e2e`                     | Maestro flows in `apps/mobile/.maestro` against the installed release build                                                                     |
+| Command                              | Purpose                                                                                                                                                                            |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm ci`                             | Install dependencies from the lockfile                                                                                                                                             |
+| `npm run format` / `format:check`    | Prettier write / check                                                                                                                                                             |
+| `npm run lint`                       | ESLint, including the hardcoded-UI-text gate (`i18next/no-literal-string`) and the network-API ban                                                                                 |
+| `npm run lint:duplication`           | `jscpd` duplication gate on `apps/mobile/app`, `apps/mobile/src` and `packages/content-model/src`                                                                                  |
+| `npm run typecheck`                  | `tsc --noEmit` in every workspace                                                                                                                                                  |
+| `npm test`                           | Tests of every workspace: Jest in `apps/mobile` (unit, screen flows, translation completeness, colour contrast, quality-gate fixtures) and `node:test` in `packages/content-model` |
+| `npm run content:validate -- <file>` | Validate a content set; options `--mode` (`authoring`/`release`) and `--format` (`text`/`json`); exit code 0 valid, 1 errors, 2 unreadable or bad arguments                        |
+| `npm run verify`                     | `format:check && lint && lint:duplication && typecheck && test` — local equivalent of the `quality` job                                                                            |
+| `npm run web`                        | Expo dev server for web at http://localhost:8081                                                                                                                                   |
+| `npm run web:export`                 | Static web build into `apps/mobile/dist`                                                                                                                                           |
+| `npm run android` / `npm run ios`    | Debug build and launch on an emulator / simulator                                                                                                                                  |
+| `npm run build:android:release`      | Release `.apk` (embedded JS bundle) → `apps/mobile/build/spinzy-release.apk`; set `ANDROID_ARCHITECTURES` (e.g. `x86_64`) to build one ABI only                                    |
+| `npm run build:ios:simulator`        | Release simulator `.app` → `apps/mobile/build/Spinzy.app`                                                                                                                          |
+| `npm run e2e`                        | Maestro flows in `apps/mobile/.maestro` against the installed release build                                                                                                        |
 
 ## Verifying on the web
 

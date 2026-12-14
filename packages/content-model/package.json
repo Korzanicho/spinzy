@@ -1,0 +1,21 @@
+{
+  "name": "@spinzy/content-model",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "spinzy-content": "./src/cli/validateContentSetCommand.ts"
+  },
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "generate": "node scripts/generateContentArtifacts.ts",
+    "validate": "node src/cli/validateContentSetCommand.ts"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}

@@ -283,6 +283,9 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
   sprawdzać to na podstawie listy zabronionych słów per język, utrzymywanej jako dane.
   Dopasowanie dotyczy wyłącznie całych słów (bez dopasowania podciągów i rdzeni), bez
   rozróżniania wielkości liter; lista MUSI zawierać wszystkie formy odmiany każdego słowa.
+  Listy wszystkich języków są jednym plikiem danych pakietu (poza kodem walidatora);
+  dodanie listy dla nowego języka jest zmianą wyłącznie danych, a jej brak powoduje
+  ostrzeżenie, nie błąd (FR-024).
 
 **Zadania**
 
@@ -295,7 +298,7 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
   gracza) albo dla wszystkich (wspólna zasada, nieprzypisana do żadnego gracza, więc
   niewygasająca po usunięciu gracza — wykonanie w etapie 006).
 - **FR-014**: Zadanie z timerem MUSI zawierać w każdej wersji językowej dokładnie jeden
-  tag timera z czasem 5–300 s, identycznym we wszystkich wersjach językowych.
+  tag timera z czasem 5–300 s (spójność między wersjami językowymi: FR-026).
 - **FR-015**: Zadanie trwałe MUSI mieć warunek zakończenia: liczbę kolejnych losowań jako
   zakres min–max (1–50, min ≤ max) albo czas trwania w minutach (1–120), oraz tekst
   zakończenia (szablon z tagami) w każdej wersji językowej zadania.
@@ -317,10 +320,11 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
 **Wersje językowe i treść**
 
 - **FR-020**: Każde zadanie MUSI mieć wersję w co najmniej jednym zadeklarowanym języku
-  oraz wskazany język źródłowy (domyślnie polski — wzorzec według §3.1).
+  oraz jawnie wskazany język źródłowy (zwykle polski — wzorzec według §3.1; brak wartości
+  domyślnej).
 - **FR-021**: Wersja językowa zadania MUSI zawierać tytuł (≤ 40 znaków) i treść
-  (≤ 280 znaków); tekst zakończenia zadania trwałego ≤ 160 znaków. Limity MUSZĄ być
-  zdefiniowane w jednym miejscu schematu.
+  (≤ 280 znaków); tekst zakończenia zadania trwałego ≤ 160 znaków (jedno źródło limitów:
+  FR-038).
 - **FR-022**: Wersja językowa MUSI mieć własne pochodzenie (oryginał, tłumaczenie
   człowieka, tłumaczenie maszynowe z nazwą dostawcy/modelu) i status weryfikacji
   (niezweryfikowana, zweryfikowana automatycznie, zweryfikowana przez człowieka).
@@ -337,8 +341,9 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
 
 - **FR-025**: Model MUSI zawierać katalog tagów jako dane: `{gracz}`, `{losowy_gracz}`,
   `{losowy_gracz_2}`, `{nastepny_gracz}`, `{wszyscy}`, `{timer:N}`, `{liczba_graczy}`,
-  `{numer_rundy}`, `{sponsor}` — z opisem, parametrami, wymaganą liczbą graczy
-  i dozwolonym kontekstem (adresat, typ zadania).
+  `{numer_rundy}`, `{sponsor}` — z opisem, parametrami, wymaganą liczbą graczy,
+  dozwolonym kontekstem (adresat, typ zadania) i rodzajem dozwolonej pozycji w zdaniu
+  (FR-028).
 - **FR-026**: Nazwy tagów MUSZĄ być identyczne we wszystkich językach (tag jest
   identyfikatorem, nie tekstem); zestaw tagów i parametry timera MUSZĄ być identyczne
   we wszystkich wersjach językowych jednego zadania (z wyjątkiem kolejności).
@@ -346,7 +351,27 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
   w tekście), tagi niedozwolone w danym kontekście oraz niespójność tagów między
   wersjami językowymi. Rozwiązywanie tagów na tekst gry należy do etapu 003.
 - **FR-028**: Model NIE MOŻE zawierać tagów odmiany przez przypadki ani rodzaj (ustalenie
-  §6); zmiana ta jest zarezerwowana dla przyszłej wersji głównej schematu.
+  §6); zmiana ta jest zarezerwowana dla przyszłej wersji głównej schematu. Aby spełnić
+  wymóg poprawnej odmiany tagów (konstytucja, zasada V), **każdy** tag MOŻE występować
+  wyłącznie w pozycji, w której wstawiony tekst nie wymaga odmiany ani uzgodnienia
+  w żadnym języku. Katalog tagów określa dla każdego tagu rodzaj pozycji (dane, bez
+  rozgałęzień per język):
+  - **forma podstawowa** — tagi wstawiające nazwę lub grupę osób (`{gracz}`,
+    `{losowy_gracz}`, `{losowy_gracz_2}`, `{nastepny_gracz}`, `{wszyscy}`, `{sponsor}`):
+    tylko tam, gdzie mianownik jest poprawny — podmiot zdania, zwrot oddzielony
+    przecinkiem lub etykieta po dwukropku (np. „{gracz}, opowiedz…”, „{wszyscy} piją”,
+    „Sponsor: {sponsor}”); niedozwolone np. „daj {gracz}…”, „od {sponsor}”;
+  - **liczba bez uzgodnienia** — tagi liczbowe (`{liczba_graczy}`, `{numer_rundy}`):
+    tylko w konstrukcjach, w których liczba nie wpływa na formę sąsiednich słów
+    (np. „Liczba graczy: {liczba_graczy}”, „Runda {numer_rundy}”); niedozwolone np.
+    „{liczba_graczy} graczy”;
+  - **samodzielny** — `{timer:N}`: jako osobny element tekstu (np. na końcu po kropce),
+    nigdy jako część zdania wymagająca uzgodnienia (np. niedozwolone „masz {timer:30}
+    sekund”).
+  Przestrzeganie pozycji nie jest sprawdzane przez walidator (zależy od gramatyki
+  języka); zapewniają je przewodnik redakcyjny z przykładami poprawnymi i błędnymi dla
+  każdego rodzaju pozycji, przegląd przykładowych danych oraz kontrola agentowa (SC-007).
+  Przykładowe dane MUSZĄ spełniać tę regułę.
 
 **Pochodzenie i workflow**
 
@@ -385,7 +410,8 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
 - **FR-036**: Repozytorium MUSI zawierać zestaw celowo błędnych przykładów, po jednym
   na każdą regułę walidacji, wykorzystywany w testach walidatora.
 - **FR-037**: Repozytorium MUSI zawierać przewodnik redakcyjny (PL i EN) obejmujący:
-  pisanie neutralne rodzajowo z przykładami, użycie tagów, limity długości, dobór
+  pisanie neutralne rodzajowo z przykładami, użycie tagów (w tym dozwolone pozycje
+  każdego tagu bez odmiany i uzgodnienia, FR-028), limity długości, dobór
   intensywności i 18+, zasady bezpieczeństwa uczestników (§4.5) i warstwy publicznej,
   tryb kar alternatywnych oraz zasady wersjonowania schematu.
 - **FR-038**: Przewodnik, katalog tagów, limity i listy zamknięte (plany, intensywności,
@@ -429,11 +455,12 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
   w danych (0 zmian w schemacie i walidatorze), co potwierdza test.
 - **SC-005**: Ten sam plik przykładowego zestawu jest akceptowany przez walidator
   uruchomiony jako biblioteka i z wiersza poleceń z identycznym wynikiem.
-- **SC-006**: Walidacja zestawu 5 000 zadań w 3 językach kończy się w czasie poniżej
-  5 sekund na typowym komputerze deweloperskim.
+- **SC-006**: Walidacja zestawu 5 000 zadań w 3 językach (sam przebieg walidatora, bez
+  generowania danych) kończy się w czasie poniżej 5 sekund na standardowym runnerze CI
+  (GitHub Actions `ubuntu-latest`) i na komputerze deweloperskim z Node ≥ 22.18.
 - **SC-007**: 10 zadań wygenerowanych przez agenta wyłącznie na podstawie przewodnika
   redakcyjnego przechodzi walidację, a przegląd nie wykazuje w nich form rodzajowych
-  odnoszących się do graczy.
+  odnoszących się do graczy ani tagów w pozycjach niedozwolonych przez FR-028.
 - **SC-008**: Pokrycie testami reguł walidatora wynosi 100% (każda reguła ma test
   przypadku poprawnego i błędnego).
 
@@ -458,7 +485,8 @@ wersji 1.x, a zestaw z deklaracją wersji 2.0 jest odrzucany z czytelnym komunik
 - Okna czasowe paczek są przechowywane w modelu, ale ich respektowanie w aplikacji należy
   do etapu 013; logika zakupów i odblokowań do etapu 022.
 - Kontrola wzmianek o alkoholu w nazwach kategorii/paczek opiera się na liście słów
-  per język (dokładne dopasowanie całych słów, wszystkie formy odmiany wpisane jawnie); pełna kontrola bezpieczeństwa treści (agent-recenzent) i wykrywanie
+  per język (dokładne dopasowanie całych słów, wszystkie formy odmiany wpisane jawnie,
+  jeden plik danych dla wszystkich języków); pełna kontrola bezpieczeństwa treści (agent-recenzent) i wykrywanie
   duplikatów semantycznych należą do etapów 015–018.
 - Własne paczki użytkowników (faza 5) otrzymają odrębną przestrzeń identyfikatorów
   (np. prefiks), aby nie kolidować z globalnymi ID oficjalnych treści; jej definicja

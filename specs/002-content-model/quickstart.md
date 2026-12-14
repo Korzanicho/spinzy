@@ -62,13 +62,15 @@ further cascading errors. Running on a non-existent path: exit `2`, message on s
 
 The test `thirdLanguageIsDataOnly` validates `tests/fixtures/valid/third-language.content-set.json`
 (sample + partial `de`). Expected: valid; `de` completeness below 100 %; only warnings
-(`public-layer.word-list-missing` when no `de` list exists). Confirm no source changes are
+(`public-layer.word-list-missing` when `data/public-layer-forbidden-words.json` has no `de`
+entry; adding that entry is a data-only change). Confirm no source changes are
 needed: `git diff --stat packages/content-model/src` stays empty after adding the language.
 
 ## 6. Performance (SC-006)
 
 The test `validatesLargeContentSetWithinBudget` generates 5 000 tasks × 3 languages in
-memory and asserts validation < 5 s. It runs as part of step 3.
+memory and asserts that the `validateContentSet` call alone (generation excluded) takes
+< 5 s on GitHub Actions `ubuntu-latest` and developer machines. It runs as part of step 3.
 
 ## 7. Generated artifacts are fresh (FR-038)
 
@@ -86,4 +88,5 @@ up to date). The test `generatedArtifactsAreFresh` enforces this in CI.
   in one attempt. Record the result in the stage evidence.
 - **SC-007**: give an agent only `packages/content-model/docs/authoring-guide.en.md`; it
   writes 10 tasks into a copy of the sample; the copy validates with 0 errors and an agent
-  review finds no gendered forms referring to players.
+  review finds no gendered forms referring to players and no tag outside the position
+  allowed by its `placement` (FR-028).
