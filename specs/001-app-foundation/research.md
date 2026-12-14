@@ -68,7 +68,7 @@ przy tych samych możliwościach.
 - Biblioteka: **i18next + react-i18next** (fallback `en`, interpolacja, reguły liczby
   mnogiej przez `Intl.PluralRules` — potrzebne w etapach 004+).
 - Słowniki: pliki JSON `apps/mobile/src/i18n/locales/<kod>.json` zgodne ze schematem
-  [contracts/locale-dictionary.schema.json](./contracts/locale-dictionary.schema.json);
+  [apps/mobile/src/i18n/localeDictionary.schema.json](../../apps/mobile/src/i18n/localeDictionary.schema.json);
   każdy zawiera `nativeName` (FR-012) i `messages`.
 - Rejestr języków odkrywa słowniki automatycznie przez `require.context` (Metro, włączone
   przez Expo Router; w Jest — transform `babel-plugin-require-context-hook` tylko w
@@ -92,8 +92,13 @@ kodu formatowania. JSON pozwala w przyszłości dostarczać słowniki zdalnie (z
 
 **Decision**:
 - **Zahardkodowany tekst**: `eslint-plugin-i18next` reguła `no-literal-string`
-  (tryb `jsx-text-only` + atrybuty `accessibilityLabel`, `accessibilityHint`, `title`,
-  `placeholder`) jako błąd na `app/**` i `src/**/*.tsx`. Dodatkowo test bramki uruchamia
+  (tekst JSX, atrybuty `accessibilityLabel`, `accessibilityHint`, `title`, `placeholder`,
+  właściwości `options.title`/`headerBackTitle` ekranów oraz argumenty
+  `AccessibilityInfo.announceForAccessibility`/`Alert.alert`) jako błąd na `app/**`
+  i `src/**/*.tsx`; wartości nie-UI (`testID`, `accessibilityRole`,
+  `accessibilityLanguage`, `name` ikon, `href`, `style`, `nativeID`, ścieżki tras/importów)
+  wykluczone w konfiguracji — bez lokalnych `eslint-disable`; fixture negatywny w teście
+  bramki dowodzi braku fałszywych alarmów. Dodatkowo test bramki uruchamia
   ESLint na celowo błędnym fixture i oczekuje porażki (SC-006).
 - **Kompletność kluczy**: test Jest `every locale defines every key of the fallback
   locale` porównuje spłaszczone klucze każdego słownika z `en.json` i zgłasza
@@ -149,7 +154,10 @@ Paleta z prototypu (`design/app/globals.css`) zmierzona pod WCAG AA (kontrast vs
 | accentLime | #c9ef79 | 14.3 | #91c63a | **1.8 ✗** | tylko jako wypełnienie z tekstem `ink` (8.9) |
 | line | #35364a | 1.6 | #d5d5e2 | 1.3 | dekoracja; kontury kontrolek osobnym tokenem ≥3:1 |
 
-Tekst na wypełnieniach akcentów zawsze w kolorze `ink` (#171423) — 7.0/6.7/13.9 w ciemnym.
+Tekst na wypełnieniach akcentów: token `onAccent` per motyw — ciemny `ink` (#171423;
+7.0 na różowym, 6.7 na niebieskim), jasny `#ffffff` (5.7 na #c0246c, 5.9 na #4456d6;
+`ink` dałby tylko 3.2/3.1 ✗). Na `accentLime` zawsze `onAccentLime` = `ink` (13.9 ciemny,
+8.9 jasny; biały dałby 2.0 ✗).
 Konkretne wartości docelowe ustala implementacja; test jednostkowy liczy kontrast wszystkich
 par `tekst/tło` zdefiniowanych w tokenach i wymaga ≥4.5:1 (tekst) oraz ≥3:1 (kontury
 kontrolek i ikony) — SC-009.
@@ -202,7 +210,8 @@ i flaky na CI), Playwright na web jako gate (duplikacja flow z Maestro).
 równoległe joby:
 1. `quality` (ubuntu): `npm ci` → `format:check` → `lint` (w tym hardcoded strings) →
    `typecheck` → `test` (unit + integracja + kompletność tłumaczeń + bramki fixture) →
-   `expo export -p web` (smoke).
+   `expo export -p web` (smoke) → `lint:duplication` (`jscpd`, próg 0 na `app/**`
+   i `src/**` — bramka „brak nieuzasadnionej duplikacji”, zasada II).
 2. `android` (ubuntu): `expo prebuild -p android` → `gradlew assembleRelease`
    (podpis debug) → emulator (`reactivecircus/android-emulator-runner`, KVM) → Maestro;
    artefakt `.apk`.
@@ -211,7 +220,14 @@ równoległe joby:
 
 Cache: npm, Gradle, CocoaPods/DerivedData. Ochrona gałęzi `main` wymaga wszystkich
 trzech jobów (ustawienie repo — jednorazowo przez agenta `gh api`, jeśli ma uprawnienia).
-Cel czasowy < 20 min na job równoległy.
+Joby są równoległe, każdy z `timeout-minutes: 20`, więc pełna kontrola mieści się
+w < 20 min (SC-007). `permissions: contents: read`, brak odwołań do `secrets.*` (FR-028).
+Bramka „brak komentarzy opisujących *co* robi kod” nie jest automatyzowalna
+deterministycznie — egzekwuje ją agent code review przeciw konstytucji (T070).
+
+`jscpd` (dev-only): jedyne dojrzałe narzędzie wykrywające duplikację dla TS/TSX
+bez usługi zewnętrznej; ESLint nie ma odpowiednika. Odrzucone: SonarQube/SonarCloud
+(konto i sekret).
 
 **Rationale**: Zero kont i sekretów (FR-028, zasada VIII — brak kroku dla człowieka);
 artefakty uruchamialne na emulatorze/symulatorze (US4 AS4).

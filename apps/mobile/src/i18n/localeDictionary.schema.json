@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://spinzy.app/schemas/locale-dictionary.v1.json",
+  "title": "Spinzy UI locale dictionary",
+  "description": "One file per language: apps/mobile/src/i18n/locales/<languageCode>.json. Adding a valid file adds the language to the app (FR-008). Key completeness against en.json is enforced by a separate CI test.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nativeName", "messages"],
+  "properties": {
+    "nativeName": {
+      "description": "Language name in its own language, e.g. \"Polski\", \"English\" (FR-012).",
+      "type": "string",
+      "minLength": 1
+    },
+    "messages": { "$ref": "#/$defs/messageTree" }
+  },
+  "$defs": {
+    "messageTree": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^[a-z][a-zA-Z0-9]*$" },
+      "additionalProperties": {
+        "oneOf": [{ "type": "string", "minLength": 1 }, { "$ref": "#/$defs/messageTree" }]
+      }
+    }
+  }
+}

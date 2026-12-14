@@ -1,0 +1,24 @@
+appId: com.spinzy.app
+name: Switch colour theme and keep it after restart
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: home-open-settings
+- tapOn:
+    id: settings-theme-light
+- assertVisible:
+    id: settings-theme-light
+    selected: true
+- launchApp:
+    clearState: false
+- tapOn:
+    id: home-open-settings
+- assertVisible:
+    id: settings-theme-light
+    selected: true
+- tapOn:
+    id: settings-theme-dark
+- assertVisible:
+    id: settings-theme-dark
+    selected: true

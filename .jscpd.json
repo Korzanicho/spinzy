@@ -1,0 +1,9 @@
+{
+  "threshold": 0,
+  "minTokens": 50,
+  "path": ["apps/mobile/app", "apps/mobile/src"],
+  "format": ["typescript", "tsx"],
+  "reporters": ["console"],
+  "exitCode": 1,
+  "gitignore": true
+}
