@@ -12,25 +12,40 @@ import { tagCatalog } from '../src/vocabulary/tagCatalog.ts';
 const TAG_NAME_GRAMMAR = /^[a-z][a-z0-9_]*$/;
 
 const expectedTags = [
-  { name: 'gracz', requiredPlayers: 1, audiences: ['single'], placement: 'base-form' },
-  { name: 'losowy_gracz', requiredPlayers: 2, audiences: taskAudiences, placement: 'base-form' },
-  { name: 'losowy_gracz_2', requiredPlayers: 3, audiences: taskAudiences, placement: 'base-form' },
-  { name: 'nastepny_gracz', requiredPlayers: 2, audiences: taskAudiences, placement: 'base-form' },
-  { name: 'wszyscy', requiredPlayers: 1, audiences: taskAudiences, placement: 'base-form' },
-  { name: 'timer', requiredPlayers: 1, audiences: taskAudiences, placement: 'standalone' },
+  { name: 'gracz', designatesPlayer: true, audiences: ['single'], placement: 'base-form' },
+  {
+    name: 'losowy_gracz',
+    designatesPlayer: true,
+    audiences: taskAudiences,
+    placement: 'base-form',
+  },
+  {
+    name: 'losowy_gracz_2',
+    designatesPlayer: true,
+    audiences: taskAudiences,
+    placement: 'base-form',
+  },
+  {
+    name: 'nastepny_gracz',
+    designatesPlayer: true,
+    audiences: taskAudiences,
+    placement: 'base-form',
+  },
+  { name: 'wszyscy', designatesPlayer: false, audiences: taskAudiences, placement: 'base-form' },
+  { name: 'timer', designatesPlayer: false, audiences: taskAudiences, placement: 'standalone' },
   {
     name: 'liczba_graczy',
-    requiredPlayers: 1,
+    designatesPlayer: false,
     audiences: taskAudiences,
     placement: 'agreement-neutral-number',
   },
   {
     name: 'numer_rundy',
-    requiredPlayers: 1,
+    designatesPlayer: false,
     audiences: taskAudiences,
     placement: 'agreement-neutral-number',
   },
-  { name: 'sponsor', requiredPlayers: 1, audiences: taskAudiences, placement: 'base-form' },
+  { name: 'sponsor', designatesPlayer: false, audiences: taskAudiences, placement: 'base-form' },
 ] as const;
 
 function findTag(name: string) {
@@ -54,9 +69,10 @@ describe('tagCatalog', () => {
   });
 
   for (const expected of expectedTags) {
-    test(`defines players, audiences and placement of {${expected.name}}`, () => {
+    test(`defines the person flag, audiences and placement of {${expected.name}}`, () => {
       const tag = findTag(expected.name);
-      assert.equal(tag.requiredPlayers, expected.requiredPlayers);
+      assert.equal(tag.designatesPlayer, expected.designatesPlayer);
+      assert.equal('requiredPlayers' in tag, false);
       assert.deepEqual([...tag.allowedAudiences], [...expected.audiences]);
       assert.equal(tag.placement, expected.placement);
       assert.ok(tagPlacements.includes(tag.placement));

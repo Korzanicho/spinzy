@@ -1,0 +1,143 @@
+{
+  "description": "Broken task templates with the context they are judged in and the issue codes the engine and the content validator report for them, in order.",
+  "templates": [
+    {
+      "name": "unknown tag",
+      "text": "{gracz}, wypij z {gracz_x}.",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["tag.unknown"]
+    },
+    {
+      "name": "unclosed brace and malformed timer",
+      "text": "{gracz pije. {timer:abc}",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["tag.syntax", "tag.syntax"]
+    },
+    {
+      "name": "stray closing brace",
+      "text": "{gracz} } pije.",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["tag.syntax"]
+    },
+    {
+      "name": "player tag in an everyone task",
+      "text": "{wszyscy} piją, {gracz} nalewa.",
+      "context": {
+        "audience": "everyone",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["tag.not-allowed-for-audience"]
+    },
+    {
+      "name": "timer in the end text",
+      "text": "Koniec. {timer:30}",
+      "context": {
+        "audience": "single",
+        "field": "endText",
+        "isSponsored": false,
+        "isOngoing": true
+      },
+      "expectedCodes": ["tag.not-allowed-in-field"]
+    },
+    {
+      "name": "sponsor outside a sponsored task",
+      "text": "Toast od {sponsor}!",
+      "context": {
+        "audience": "everyone",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["tag.sponsor-outside-sponsored-task"]
+    },
+    {
+      "name": "timer out of range",
+      "text": "{gracz}, wstrzymaj oddech. {timer:301}",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["timer.out-of-range"]
+    },
+    {
+      "name": "two timers",
+      "text": "{gracz}: {timer:30} i jeszcze raz {timer:60}",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["timer.multiple"]
+    },
+    {
+      "name": "timer in an ongoing task",
+      "text": "{gracz} mówi szeptem. {timer:60}",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": true
+      },
+      "expectedCodes": ["timer.in-ongoing-task"]
+    },
+    {
+      "name": "second random player without the first",
+      "text": "{gracz} i {losowy_gracz_2} tańczą.",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": ["tag.second-random-player-without-first"]
+    },
+    {
+      "name": "second random player in the end text without the first in the localization",
+      "text": "Koniec, {losowy_gracz_2} pije.",
+      "context": {
+        "audience": "single",
+        "field": "endText",
+        "isSponsored": false,
+        "isOngoing": true
+      },
+      "localizationTexts": ["{gracz} mówi szeptem.", "Koniec, {losowy_gracz_2} pije."],
+      "expectedCodes": ["tag.second-random-player-without-first"]
+    },
+    {
+      "name": "several issues at once",
+      "text": "{nieznany} {timer:1} {losowy_gracz_2} {gracz",
+      "context": {
+        "audience": "single",
+        "field": "body",
+        "isSponsored": false,
+        "isOngoing": false
+      },
+      "expectedCodes": [
+        "tag.syntax",
+        "tag.unknown",
+        "timer.out-of-range",
+        "tag.second-random-player-without-first"
+      ]
+    }
+  ]
+}

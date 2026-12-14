@@ -64,12 +64,12 @@ describe('describeTask', () => {
     assert.equal(describeTask(task, category, pack).minimumPlayers, GAME_MINIMUM_PLAYERS);
   });
 
-  test('raises the minimum to 3 for {losowy_gracz_2} in any text of any localization', () => {
+  test('counts distinct player tags across the body and end text of a localization', () => {
     const { task, category, pack } = fixtureElements();
     task.ongoing = { endCondition: { kind: 'duration', minutes: 5 } };
     for (const localization of Object.values(task.localizations)) {
       localization.body = '{gracz}, wave.';
-      localization.endText = 'Done. Next: {losowy_gracz_2}.';
+      localization.endText = 'Done. Next: {losowy_gracz}, then {nastepny_gracz}.';
     }
     assert.equal(deriveMinimumPlayers(task), 3);
     assert.equal(describeTask(task, category, pack).minimumPlayers, 3);

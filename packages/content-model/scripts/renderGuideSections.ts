@@ -9,7 +9,7 @@ const guideLabels = {
     tagHeader: [
       'Tag',
       'Parameter',
-      'Min. players',
+      'Person',
       'Audiences',
       'Placement',
       'Constraints',
@@ -19,6 +19,7 @@ const guideLabels = {
     limitHeader: ['Limit', 'Value'],
     listHeader: ['List', 'Allowed values'],
     none: '—',
+    yes: 'yes',
     seconds: (minimum: number, maximum: number) => `integer ${minimum}–${maximum} s`,
     onlyIn: (fields: string) => `only in ${fields}`,
     maxPerText: (count: number) => `at most ${count} per text`,
@@ -33,7 +34,7 @@ const guideLabels = {
     tagHeader: [
       'Tag',
       'Parametr',
-      'Min. graczy',
+      'Osoba',
       'Odbiorcy',
       'Pozycja',
       'Ograniczenia',
@@ -43,6 +44,7 @@ const guideLabels = {
     limitHeader: ['Limit', 'Wartość'],
     listHeader: ['Lista', 'Dozwolone wartości'],
     none: '—',
+    yes: 'tak',
     seconds: (minimum: number, maximum: number) => `liczba całkowita ${minimum}–${maximum} s`,
     onlyIn: (fields: string) => `tylko w ${fields}`,
     maxPerText: (count: number) => `najwyżej ${count} w tekście`,
@@ -87,7 +89,7 @@ function renderTags(language: GuideLanguage): string {
       tag.parameter === null
         ? labels.none
         : labels.seconds(tag.parameter.minimum, tag.parameter.maximum),
-      String(tag.requiredPlayers),
+      tag.designatesPlayer ? labels.yes : labels.none,
       codeList(tag.allowedAudiences),
       code(tag.placement),
       tagConstraints(tag, labels),

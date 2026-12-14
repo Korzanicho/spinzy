@@ -1,6 +1,8 @@
 import type { Task, TaskLocalization } from '../../contentSet/contentSetTypes.ts';
-import type { ParsedTemplateTag } from '../../templateTags/parseTemplateTags.ts';
+import { formatTag } from '../../templateTags/findTemplateTagIssues.ts';
 import type { ValidationContext } from '../validationContext.ts';
+
+export { formatTag };
 
 export const TASK_TEXT_FIELDS = ['title', 'body', 'alternativeBody', 'endText'] as const;
 export type TaskTextField = (typeof TASK_TEXT_FIELDS)[number];
@@ -20,10 +22,6 @@ export function* taskTexts(task: Task): Generator<TaskText> {
         yield { language, field, text, path: ['localizations', language, field] };
     }
   }
-}
-
-export function formatTag(tag: ParsedTemplateTag): string {
-  return tag.parameter === undefined ? `{${tag.name}}` : `{${tag.name}:${tag.parameter}}`;
 }
 
 /** Sorted, de-duplicated `{name[:parameter]}` set of a text (used for tag-set comparisons). */

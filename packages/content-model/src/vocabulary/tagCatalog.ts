@@ -22,7 +22,8 @@ export interface TemplateTagParameter {
 export interface TemplateTagDefinition {
   readonly name: string;
   readonly parameter: TemplateTagParameter | null;
-  readonly requiredPlayers: number;
+  /** True for tags that name one player; every such tag in a task names a different player. */
+  readonly designatesPlayer: boolean;
   readonly allowedAudiences: readonly TaskAudience[];
   readonly requiresSponsorship: boolean;
   readonly forbiddenInOngoing: boolean;
@@ -40,13 +41,14 @@ const unrestrictedTag = {
   forbiddenInOngoing: false,
   allowedFields: taskLocalizationTemplateFields,
   maxOccurrencesPerText: null,
+  designatesPlayer: false,
 } as const;
 
 export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'gracz',
-    requiredPlayers: 1,
+    designatesPlayer: true,
     allowedAudiences: ['single'],
     placement: 'base-form',
     description: {
@@ -58,7 +60,7 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'losowy_gracz',
-    requiredPlayers: 2,
+    designatesPlayer: true,
     placement: 'base-form',
     description: {
       en: 'Name of a random other player.',
@@ -72,7 +74,7 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'losowy_gracz_2',
-    requiredPlayers: 3,
+    designatesPlayer: true,
     placement: 'base-form',
     description: {
       en: 'Name of a second random player, different from {losowy_gracz}.',
@@ -86,7 +88,7 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'nastepny_gracz',
-    requiredPlayers: 2,
+    designatesPlayer: true,
     placement: 'base-form',
     description: {
       en: 'Name of the player whose turn comes next.',
@@ -100,7 +102,6 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'wszyscy',
-    requiredPlayers: 1,
     placement: 'base-form',
     description: {
       en: 'The whole group (rendered as a group label, e.g. "Everyone").',
@@ -117,7 +118,6 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
       maximum: contentLimits.timerSeconds.maximum,
       unit: 'seconds',
     },
-    requiredPlayers: 1,
     forbiddenInOngoing: true,
     allowedFields: ['body', 'alternativeBody'],
     maxOccurrencesPerText: 1,
@@ -131,7 +131,6 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'liczba_graczy',
-    requiredPlayers: 1,
     placement: 'agreement-neutral-number',
     description: {
       en: 'Number of players in the game.',
@@ -142,7 +141,6 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'numer_rundy',
-    requiredPlayers: 1,
     placement: 'agreement-neutral-number',
     description: {
       en: 'Number of the current round.',
@@ -156,7 +154,6 @@ export const tagCatalog: readonly TemplateTagDefinition[] = [
   {
     ...unrestrictedTag,
     name: 'sponsor',
-    requiredPlayers: 1,
     requiresSponsorship: true,
     placement: 'base-form',
     description: {

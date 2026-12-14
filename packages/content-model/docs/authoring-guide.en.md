@@ -38,20 +38,24 @@ with braces. Rules that the validator enforces:
 - `{sponsor}` only in sponsored tasks;
 - at most one `{timer:N}` per text, never in `endText` and never in ongoing tasks;
 - every localization of a task uses the same set of tags;
-- the number of players a task needs is derived from its tags.
+- `{losowy_gracz_2}` only when a text of the same localization also uses `{losowy_gracz}`;
+- the number of players a task needs is derived from its tags: every person tag (column
+  "Person") names a different player, so a task needs as many players as it has distinct person
+  tags across `body`, `alternativeBody` and `endText` of one localization, and never fewer
+  than 2.
 
 <!-- generated:tags -->
-| Tag | Parameter | Min. players | Audiences | Placement | Constraints | Meaning | Example |
+| Tag | Parameter | Person | Audiences | Placement | Constraints | Meaning | Example |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| `{gracz}` | — | 1 | `single` | `base-form` | — | Name of the player whose turn it is. | `{gracz}, tell a joke.` |
-| `{losowy_gracz}` | — | 2 | `single`, `everyone` | `base-form` | — | Name of a random other player. | `{gracz}, pick a song. Partner: {losowy_gracz}.` |
-| `{losowy_gracz_2}` | — | 3 | `single`, `everyone` | `base-form` | — | Name of a second random player, different from {losowy_gracz}. | `Duel: {losowy_gracz} vs {losowy_gracz_2}.` |
-| `{nastepny_gracz}` | — | 2 | `single`, `everyone` | `base-form` | — | Name of the player whose turn comes next. | `Judge of this round: {nastepny_gracz}.` |
-| `{wszyscy}` | — | 1 | `single`, `everyone` | `base-form` | — | The whole group (rendered as a group label, e.g. "Everyone"). | `{wszyscy}: cheers!` |
-| `{timer:N}` | integer 5–300 s | 1 | `single`, `everyone` | `standalone` | only in `body`, `alternativeBody`; at most 1 per text; not in ongoing tasks | Countdown timer with the given number of seconds; makes the task timed. | `Name ten car brands. {timer:30}` |
-| `{liczba_graczy}` | — | 1 | `single`, `everyone` | `agreement-neutral-number` | — | Number of players in the game. | `Players: {liczba_graczy}.` |
-| `{numer_rundy}` | — | 1 | `single`, `everyone` | `agreement-neutral-number` | — | Number of the current round. | `Round {numer_rundy}: switch seats.` |
-| `{sponsor}` | — | 1 | `single`, `everyone` | `base-form` | only in sponsored tasks | Sponsor name from the task sponsorship; only in sponsored tasks. | `Sponsor: {sponsor}.` |
+| `{gracz}` | — | yes | `single` | `base-form` | — | Name of the player whose turn it is. | `{gracz}, tell a joke.` |
+| `{losowy_gracz}` | — | yes | `single`, `everyone` | `base-form` | — | Name of a random other player. | `{gracz}, pick a song. Partner: {losowy_gracz}.` |
+| `{losowy_gracz_2}` | — | yes | `single`, `everyone` | `base-form` | — | Name of a second random player, different from {losowy_gracz}. | `Duel: {losowy_gracz} vs {losowy_gracz_2}.` |
+| `{nastepny_gracz}` | — | yes | `single`, `everyone` | `base-form` | — | Name of the player whose turn comes next. | `Judge of this round: {nastepny_gracz}.` |
+| `{wszyscy}` | — | — | `single`, `everyone` | `base-form` | — | The whole group (rendered as a group label, e.g. "Everyone"). | `{wszyscy}: cheers!` |
+| `{timer:N}` | integer 5–300 s | — | `single`, `everyone` | `standalone` | only in `body`, `alternativeBody`; at most 1 per text; not in ongoing tasks | Countdown timer with the given number of seconds; makes the task timed. | `Name ten car brands. {timer:30}` |
+| `{liczba_graczy}` | — | — | `single`, `everyone` | `agreement-neutral-number` | — | Number of players in the game. | `Players: {liczba_graczy}.` |
+| `{numer_rundy}` | — | — | `single`, `everyone` | `agreement-neutral-number` | — | Number of the current round. | `Round {numer_rundy}: switch seats.` |
+| `{sponsor}` | — | — | `single`, `everyone` | `base-form` | only in sponsored tasks | Sponsor name from the task sponsorship; only in sponsored tasks. | `Sponsor: {sponsor}.` |
 <!-- /generated:tags -->
 
 ## Tag positions

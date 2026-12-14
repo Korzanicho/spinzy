@@ -38,6 +38,7 @@ export const validationRuleCodes = [
   error('tag.not-allowed-in-field'),
   error('tag.sponsor-outside-sponsored-task'),
   error('tag.localization-mismatch'),
+  error('tag.second-random-player-without-first'),
   error('timer.multiple'),
   error('timer.out-of-range'),
   error('timer.in-ongoing-task'),

@@ -1,7 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { countVisibleCharacters, isBlankText } from '../src/validation/countVisibleCharacters.ts';
+import {
+  countVisibleCharacters,
+  isBlankText,
+  splitIntoVisibleCharacters,
+} from '../src/validation/countVisibleCharacters.ts';
 
 describe('countVisibleCharacters', () => {
   test('counts ASCII characters', () => {
@@ -26,6 +30,18 @@ describe('countVisibleCharacters', () => {
 
   test('counts an empty text as zero characters', () => {
     assert.equal(countVisibleCharacters(''), 0);
+  });
+
+  test('falls back to code points instead of throwing when Intl.Segmenter is unavailable', () => {
+    const intl = Intl as { Segmenter?: unknown };
+    const segmenter = intl.Segmenter;
+    delete intl.Segmenter;
+    try {
+      assert.deepEqual(splitIntoVisibleCharacters('Ze\u0301 👍🏽'), ['Z', 'é', ' ', '👍', '🏽']);
+      assert.equal(countVisibleCharacters('Zażółć'.normalize('NFD')), 6);
+    } finally {
+      intl.Segmenter = segmenter;
+    }
   });
 });
 

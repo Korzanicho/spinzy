@@ -163,7 +163,7 @@ mode rules ([validation-rules.md](./contracts/validation-rules.md#release-mode))
 | `isTimed`, `timerSeconds` | From the single `{timer:N}` tag in `body` of any localization (identical across languages by rule). |
 | `isOngoing`, `isSponsored` | Presence of `ongoing` / `sponsorship`. |
 | `isEffectivelyAdultOnly` | `task.isAdultOnly \|\| category.isAdultOnly`. |
-| `minimumPlayers` | `max(GAME_MINIMUM_PLAYERS = 2, requiredPlayers of every tag in every text, task.minimumPlayers ?? 0)`. |
+| `minimumPlayers` | `max(GAME_MINIMUM_PLAYERS = 2, distinct person tags (designatesPlayer) across body/alternativeBody/endText of one localization — maximum over localizations, task.minimumPlayers ?? 0)` (changed by 003, research R4). |
 | `availableLanguages` | Languages where task, its category **and** its pack all have localizations (FR-023). |
 
 Task kinds from §2.2 map as: single = `audience: single`; everyone = `audience: everyone`;
@@ -179,7 +179,7 @@ Catalog entries (data in `tagCatalog.ts`, see [research R6](./research.md#r6-tag
 |-------|---------|
 | `name` | Identifier used in every language (`gracz`, `timer`, …). |
 | `parameter` | `null` or `{ kind: 'integer', minimum, maximum, unit }` (only `timer`: 5–300 s). |
-| `requiredPlayers` | Players needed for the tag to resolve. |
+| `designatesPlayer` | True when the tag names one player (`gracz`, `losowy_gracz`, `losowy_gracz_2`, `nastepny_gracz`); replaced `requiredPlayers` in 003 (research R4). |
 | `allowedAudiences` | Subset of `single`, `everyone`. |
 | `requiresSponsorship` / `forbiddenInOngoing` | Context constraints. |
 | `allowedFields` | Subset of `body`, `alternativeBody`, `endText`. |
